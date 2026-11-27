@@ -1,0 +1,90 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 30,
+    "margin-top": 6,
+    "margin-left": 6,
+    "margin-right": 6,
+    "spacing": 0,
+    "modules-left": ["custom/arch", "tray"],
+    "modules-center": ["hyprland/workspaces"],
+    "modules-right": [
+        "custom/keyboard",
+        "custom/notification",
+        "pulseaudio",
+        "clock",
+        "custom/power"
+    ],
+    "custom/arch": {
+        "format": "󰣇",
+        "tooltip-format": "Applications",
+        "on-click": "rofi -show drun"
+    },
+    "custom/keyboard": {
+        "exec": "~/.config/waybar/scripts/keyboard.sh",
+        "return-type": "json",
+        "format": "{icon}",
+        "format-icons": {
+            "en": "󰌌",
+            "ko": "󰗊"
+        },
+        "interval": 1,
+        "on-click": "fcitx5-remote -t; pkill -RTMIN+10 waybar",
+        "signal": 10
+    },
+    "tray": {
+        "icon-size": 14,
+        "spacing": 6,
+        "ignore-list": ["fcitx", "Fcitx", "Input Method"]
+    },
+    "custom/notification": {
+        "exec": "~/.config/waybar/scripts/notifications.sh",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 8,
+        "format": "{icon}",
+        "format-icons": {
+            "active": "󰂚",
+            "paused": "󰂛"
+        },
+        "on-click": "dunstctl set-paused toggle && pkill -RTMIN+8 waybar",
+        "on-click-right": "dunstctl history-pop"
+    },
+    "pulseaudio": {
+        "format": "{icon}",
+        "format-muted": "󰝟",
+        "format-bluetooth": "󰂰",
+        "format-icons": {
+            "headphone": "󰋋",
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "tooltip-format": "{desc} · {volume}%",
+        "scroll-step": 5,
+        "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "on-click": "activate",
+        "persistent-workspaces": {
+            "*": 2
+        },
+        "sort-by-number": true
+    },
+    "clock": {
+        "format": "{:%H:%M}",
+        "format-alt": "{:%a %d %b  %H:%M}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "month",
+            "format": {
+                "today": "<b><u>{}</u></b>"
+            }
+        }
+    },
+    "custom/power": {
+        "format": "󰐥",
+        "tooltip-format": "Power menu",
+        "on-click": "sh ~/.config/rofi/Powermenu/Powermenu.sh"
+    }
+}
