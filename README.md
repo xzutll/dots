@@ -34,28 +34,6 @@
 git clone https://github.com/xzutll/config && cd config && ./install.sh
 ```
 
-# 3. Preview
-Desktop
-
-
-![Desktop](Preview/Preview.png)
-***
-Rofi
-
-
-![Rofi](Preview/Preview-Rofi.png)
-***
-Kitty
-
-
-![Kitty](Preview/Preview-Kitty.png)
-***
-Waybar
-
-
-![Waybar](Preview/Preview-Waybar.png)
-
-
 
 
 
