@@ -1,9 +1,8 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
-import Quickshell.Widgets
 
-// Windows 10 style Start menu (replaces `rofi -show drun`): app list | tiles; typing searches.
+// Windows 10 style Start menu (replaces `rofi -show drun`): the A-Z app list; typing searches.
 // Sits flush on the bar's start button: above the bottom bar (Type-1), below the top bar (Type-2).
 //   qs ipc call startmenu toggle        SUPER+R, or the bars' Arch button
 PanelWindow {
@@ -12,9 +11,7 @@ PanelWindow {
     property real progress: 0
 
     // keyboard state
-    property string zone: "list"                 // "list" | "tiles"
     property int listIndex: -1                   // row in StartApps.rows
-    property string tileId: ""
     property int resultIndex: 0
     property bool lettersOpen: false
 
@@ -33,20 +30,11 @@ PanelWindow {
     function close() { ShellState.startOpen = false }
     function launch(app) { if (!app) return; close(); StartApps.launch(app) }
 
+    // right-click: the app's own actions (New Window...), if it has any
     function appMenu(app, item, mx, my) {
-        const size = StartApps.sizeOf(app.id)
-        const items = []
-        for (const a of Array.from(app.actions))
-            items.push({ label: a.name, icon: "open_in_new", run: () => { win.close(); StartApps.exec(app, a.command) } })
-        if (items.length > 0) items.push({ separator: true })
-        if (size) {
-            items.push({ label: "Unpin from Start", icon: "keep_off", run: () => StartApps.unpin(app.id) })
-            items.push({ separator: true })
-            for (const s of ["small", "medium", "wide", "large"])
-                items.push({ label: s[0].toUpperCase() + s.slice(1), icon: s === size ? "check" : "", run: () => StartApps.resize(app.id, s) })
-        } else items.push({ label: "Pin to Start", icon: "keep", run: () => StartApps.pin(app.id) })
         const p = item.mapToItem(flyout, mx, my)
-        flyout.show(items, p.x, p.y)
+        flyout.show(Array.from(app.actions).map(a => ({
+            label: a.name, icon: "open_in_new", run: () => { win.close(); StartApps.exec(app, a.command) } })), p.x, p.y)
     }
 
     screen: targetScreen
@@ -64,13 +52,10 @@ PanelWindow {
             if (ShellState.startOpen) {
                 win.targetScreen = win.pickScreen()
                 input.clear()
-                win.zone = "list"
                 win.listIndex = -1
-                win.tileId = ""
                 win.lettersOpen = false
                 flyout.close()
                 appList.positionViewAtBeginning()
-                tiles.contentY = 0
                 win.visible = true
                 closeAnim.stop()
                 openAnim.restart()
@@ -102,7 +87,6 @@ PanelWindow {
         else close()
     }
     function handleKey(e) {
-        const dx = e.key === Qt.Key_Right ? 1 : e.key === Qt.Key_Left ? -1 : 0
         const dy = e.key === Qt.Key_Down ? 1 : e.key === Qt.Key_Up ? -1 : 0
         const enter = e.key === Qt.Key_Return || e.key === Qt.Key_Enter
         const tab = e.key === Qt.Key_Tab
@@ -114,20 +98,12 @@ PanelWindow {
                 resultList.positionViewAtIndex(resultIndex, ListView.Contain)
             } else return                       // left / right move the text cursor
         } else if (enter) {
-            if (zone === "tiles") launch(StartApps.byId[tileId])
-            else if (listIndex >= 0) launch(StartApps.rows[listIndex].app)
-        } else if (tab || (zone === "list" && dx > 0)) {
-            if (zone === "list" && tiles.firstTile()) { zone = "tiles"; tileId = tiles.firstTile() }
-            else zone = "list"
-        } else if (zone === "tiles" && (dx || dy)) {
-            const n = tiles.neighbour(tileId, dx, dy)
-            if (n) tileId = n
-            else if (dx < 0) zone = "list"
+            if (listIndex >= 0) launch(StartApps.rows[listIndex].app)
         } else if (dy) {
             lettersOpen = false
             listIndex = nextAppRow(listIndex, dy)
             appList.positionViewAtIndex(listIndex, ListView.Contain)
-        } else if (!dx) return
+        } else return
         e.accepted = true
     }
 
@@ -148,7 +124,7 @@ PanelWindow {
             id: panel
             readonly property int listWidth: 270
             x: stage.fromTop ? 6 : 0
-            width: Math.min(listWidth + 12 + tiles.groupWidth * 2 + tiles.groupGap + 12, stage.width - 2 * x)
+            width: Math.min(listWidth, stage.width - 2 * x)
             height: Math.min(660, stage.height - 20)
             y: (stage.fromTop ? 0 : stage.height - height) + (stage.fromTop ? -1 : 1) * (1 - win.progress) * 80
             opacity: Math.min(1, win.progress * 1.5)
@@ -183,7 +159,7 @@ PanelWindow {
                             anchors.fill: parent
                             visible: !!row.modelData.app
                             app: row.modelData.app || null
-                            selected: win.zone === "list" && win.listIndex === row.index
+                            selected: win.listIndex === row.index
                             onLaunched: win.launch(app)
                             onMenuRequested: (mx, my) => win.appMenu(app, this, mx, my)
                         }
@@ -250,19 +226,6 @@ PanelWindow {
                 }
             }
 
-            // ════════════ tiles ════════════
-            StartTiles {
-                id: tiles
-                anchors { left: listPane.right; leftMargin: 12; right: parent.right; rightMargin: 12; top: parent.top; bottom: parent.bottom }
-                anchors.topMargin: 8
-                anchors.bottomMargin: 12
-                visible: !win.searching
-                selectedId: win.zone === "tiles" ? win.tileId : ""
-                onLaunched: app => win.launch(app)
-                onMenuRequested: (app, item, mx, my) => win.appMenu(app, item, mx, my)
-                transform: Translate { y: (stage.fromTop ? -1 : 1) * (1 - win.progress) * 60 }
-            }
-
             // ════════════ search results ════════════
             Item {
                 id: searchPane
@@ -281,7 +244,7 @@ PanelWindow {
                 ListView {
                     id: resultList
                     anchors { top: parent.top; bottom: parent.bottom; left: parent.left; topMargin: 8; bottomMargin: 8 }
-                    width: 360
+                    width: parent.width
                     clip: true
                     boundsBehavior: Flickable.StopAtBounds
                     model: win.results
@@ -310,96 +273,13 @@ PanelWindow {
                         }
                     }
                 }
-
-                // details of the selected result
-                Rectangle {
-                    visible: !!win.result
-                    anchors { left: resultList.right; leftMargin: 12; right: parent.right; rightMargin: 12; top: parent.top; topMargin: 12; bottom: parent.bottom; bottomMargin: 12 }
-                    color: Qt.alpha(MenuTheme.surface, 0.5)
-
-                    Column {
-                        anchors { left: parent.left; right: parent.right; top: parent.top; topMargin: 32 }
-                        spacing: 6
-                        IconImage {
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            implicitSize: 72
-                            source: win.result ? StartApps.iconSource(win.result.icon) : ""
-                        }
-                        StyledText {
-                            width: parent.width
-                            topPadding: 8
-                            leftPadding: 16; rightPadding: 16
-                            horizontalAlignment: Text.AlignHCenter
-                            text: win.result ? win.result.name : ""
-                            textFormat: Text.PlainText
-                            font.pixelSize: 18
-                            elide: Text.ElideRight
-                            color: MenuTheme.text
-                        }
-                        StyledText {
-                            width: parent.width
-                            leftPadding: 16; rightPadding: 16
-                            horizontalAlignment: Text.AlignHCenter
-                            text: win.result ? win.result.comment || win.result.genericName || "App" : ""
-                            textFormat: Text.PlainText
-                            font.pixelSize: 12
-                            wrapMode: Text.WordWrap
-                            maximumLineCount: 2
-                            elide: Text.ElideRight
-                            color: MenuTheme.subtext
-                        }
-                        Item { width: 1; height: 10 }
-                        Rectangle { width: parent.width; height: 1; color: MenuTheme.surface2 }
-                        Item { width: 1; height: 2 }
-
-                        Repeater {
-                            model: {
-                                const app = win.result
-                                if (!app) return []
-                                const pinned = StartApps.sizeOf(app.id) !== ""
-                                return [{ label: "Open", icon: "open_in_new", run: () => win.launch(app) },
-                                        pinned ? { label: "Unpin from Start", icon: "keep_off", run: () => StartApps.unpin(app.id) }
-                                               : { label: "Pin to Start", icon: "keep", run: () => StartApps.pin(app.id) }]
-                                    .concat(Array.from(app.actions).slice(0, 6).map(a => ({
-                                        label: a.name, icon: "chevron_right", run: () => { win.close(); StartApps.exec(app, a.command) } })))
-                            }
-                            delegate: Rectangle {
-                                id: action
-                                required property var modelData
-                                width: parent.width
-                                height: 34
-                                color: actionArea.containsMouse ? MenuTheme.surface2 : "transparent"
-                                Icon {
-                                    x: 20
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    text: action.modelData.icon
-                                    size: 17
-                                    color: MenuTheme.text
-                                }
-                                StyledText {
-                                    anchors { left: parent.left; leftMargin: 50; right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
-                                    text: action.modelData.label
-                                    textFormat: Text.PlainText
-                                    elide: Text.ElideRight
-                                    color: MenuTheme.text
-                                }
-                                MouseArea {
-                                    id: actionArea
-                                    anchors.fill: parent
-                                    hoverEnabled: true
-                                    onClicked: action.modelData.run()
-                                }
-                            }
-                        }
-                    }
-                }
             }
 
             // ════════════ search box, on the bar's side ════════════
             Rectangle {
                 id: searchBox
                 y: stage.fromTop ? 0 : parent.height - height
-                width: win.searching ? parent.width : panel.listWidth
+                width: parent.width
                 height: 40
                 color: MenuTheme.surface
 

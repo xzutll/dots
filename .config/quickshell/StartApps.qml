@@ -3,8 +3,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// Data behind the Start menu: installed apps, search, launching, launch counts and pinned tiles.
-// Tiles and counts are saved to ~/.local/state/quickshell/startmenu.json.
+// Data behind the Start menu: installed apps, search, launching and launch counts.
+// The counts are saved to ~/.local/state/quickshell/startmenu.json.
 Singleton {
     id: root
 
@@ -14,26 +14,8 @@ Singleton {
     readonly property var apps: Array.from(DesktopEntries.applications.values)
         .filter(a => a.name && !a.noDisplay)
         .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()))
-    readonly property var byId: {
-        const m = {}
-        for (const a of apps) m[a.id] = a
-        return m
-    }
 
     property var usage: ({})                        // { id: launch count }
-    // [{ name, tiles: [{ id, size }] }] (names are not shown), size: "small" | "medium" | "wide" | "large"; an app is pinned once at most
-    property var groups: [
-        { name: "Everyday", tiles: [
-            { id: "firefox", size: "wide" }, { id: "dev.vencord.Vesktop", size: "medium" },
-            { id: "com.microsoft.VSCode", size: "medium" }, { id: "org.kde.dolphin", size: "medium" },
-            { id: "kitty", size: "medium" }, { id: "org.kde.discover", size: "wide" },
-            { id: "chromium", size: "medium" }] },
-        { name: "Play and create", tiles: [
-            { id: "steam", size: "wide" }, { id: "org.vinegarhq.Sober", size: "medium" },
-            { id: "supertuxkart", size: "medium" }, { id: "com.github.wwmm.easyeffects", size: "medium" },
-            { id: "com.obsproject.Studio", size: "medium" }, { id: "gimp", size: "wide" },
-            { id: "mpv", size: "medium" }] }
-    ]
 
     // ───────── app list: "Most used", then A-Z ─────────
     readonly property var mostUsed: apps.filter(a => usage[a.id] > 0)
@@ -138,49 +120,13 @@ Singleton {
         return out
     }
 
-    // ───────── pinned tiles ─────────
-    function sizeOf(id) {
-        for (const g of groups) for (const t of g.tiles) if (t.id === id) return t.size
-        return ""
-    }
-    function copyGroups() { return groups.map(g => ({ name: g.name, tiles: g.tiles.slice() })) }
-    function setGroups(gs) { groups = gs; save.restart() }
-
-    function pin(id) {
-        if (sizeOf(id)) return
-        const gs = copyGroups()
-        if (gs.length === 0) gs.push({ name: "Pinned", tiles: [] })
-        gs[gs.length - 1].tiles.push({ id: id, size: "medium" })
-        setGroups(gs)
-    }
-    function unpin(id) {
-        setGroups(copyGroups().map(g => ({ name: g.name, tiles: g.tiles.filter(t => t.id !== id) })))
-    }
-    function resize(id, size) {
-        setGroups(copyGroups().map(g => ({ name: g.name, tiles: g.tiles.map(t => t.id === id ? { id: id, size: size } : t) })))
-    }
-    // takes the place of tile `targetId`, or goes to the end of group `groupIndex` when there is no target
-    function move(id, targetId, groupIndex) {
-        const gs = copyGroups()
-        let from = null, to = null
-        gs.forEach((g, gi) => g.tiles.forEach((t, ti) => {
-            if (t.id === id) from = { g: gi, i: ti }
-            if (t.id === targetId) to = { g: gi, i: ti }
-        }))
-        if (!from) return
-        const tile = gs[from.g].tiles.splice(from.i, 1)[0]
-        if (to) gs[to.g].tiles.splice(to.i, 0, tile)
-        else gs[groupIndex].tiles.push(tile)
-        setGroups(gs)
-    }
-
     // ───────── saving ─────────
     property bool loaded: false
 
     Timer {
         id: save
         interval: 300
-        onTriggered: if (root.loaded) stateFile.setText(JSON.stringify({ groups: root.groups, usage: root.usage }, null, 2) + "\n")
+        onTriggered: if (root.loaded) stateFile.setText(JSON.stringify({ usage: root.usage }, null, 2) + "\n")
     }
     FileView {
         id: stateFile
@@ -190,7 +136,6 @@ Singleton {
             if (root.loaded) return
             try {
                 const s = JSON.parse(text())
-                if (Array.isArray(s.groups)) root.groups = s.groups
                 if (s.usage) root.usage = s.usage
             } catch (err) { console.warn("startmenu.json:", err) }
             root.loaded = true
