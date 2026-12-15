@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Widgets
 
-// The Start menu's tile area: groups of pinned apps, three medium tiles wide as in Windows 10.
+// The Start menu's tile area: untitled groups of pinned apps, three medium tiles wide as in Windows 10.
 // Drag tiles to rearrange them, right-click to resize or unpin.
 Flickable {
     id: root
@@ -14,14 +14,13 @@ Flickable {
     readonly property int gap: 4
     readonly property int groupWidth: 6 * unit + 5 * gap
     readonly property int groupGap: 16
-    readonly property int headerHeight: 32
     readonly property int columns: Math.max(1, Math.floor((width + groupGap) / (groupWidth + groupGap)))
     property string draggedId: ""
 
     readonly property var spans: ({ small: [1, 1], medium: [2, 2], wide: [4, 2], large: [4, 4] })
     function px(units) { return units * unit + (units - 1) * gap }
 
-    // { tiles: { id: {x, y, w, h, size} }, ids, groups: [{ name, index, x, y, h }], height }
+    // { tiles: { id: {x, y, w, h, size} }, ids, groups: [{ index, x, y, h }], height }
     readonly property var geo: {
         const tiles = {}, outGroups = []
         const bottoms = []
@@ -46,10 +45,10 @@ Flickable {
                     }
                 for (let i = 0; i < h; i++) for (let j = 0; j < w; j++) used[(spot[0] + i) + "," + (spot[1] + j)] = true
                 rowsUsed = Math.max(rowsUsed, spot[0] + h)
-                tiles[t.id] = { x: gx + spot[1] * (unit + gap), y: gy + headerHeight + spot[0] * (unit + gap), w: px(w), h: px(h), size: size }
+                tiles[t.id] = { x: gx + spot[1] * (unit + gap), y: gy + spot[0] * (unit + gap), w: px(w), h: px(h), size: size }
             }
-            const h = headerHeight + px(Math.max(rowsUsed, 2))
-            outGroups.push({ name: g.name, index: index, x: gx, y: gy, h: h })
+            const h = px(Math.max(rowsUsed, 2))
+            outGroups.push({ index: index, x: gx, y: gy, h: h })
             bottoms[col] = gy + h + 12
         })
         return { tiles: tiles, ids: Object.keys(tiles).sort(), groups: outGroups, height: Math.max.apply(null, bottoms) }
@@ -81,7 +80,7 @@ Flickable {
     onSelectedIdChanged: {
         const t = geo.tiles[selectedId]
         if (!t) return
-        if (t.y - headerHeight < contentY) contentY = Math.max(0, t.y - headerHeight)
+        if (t.y < contentY) contentY = t.y
         else if (t.y + t.h > contentY + height) contentY = t.y + t.h - height
     }
 
@@ -96,21 +95,6 @@ Flickable {
         text: "Right-click an app and choose Pin to Start"
         color: MenuTheme.subtext
         wrapMode: Text.WordWrap
-    }
-
-    Repeater {
-        model: root.geo.groups
-        delegate: StyledText {
-            required property var modelData
-            x: modelData.x + 4
-            y: modelData.y
-            width: root.groupWidth - 4
-            height: root.headerHeight
-            text: modelData.name
-            textFormat: Text.PlainText
-            elide: Text.ElideRight
-            color: MenuTheme.text
-        }
     }
 
     Repeater {

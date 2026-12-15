@@ -4,7 +4,7 @@ import Quickshell
 import Quickshell.Io
 
 // Data behind the Start menu: installed apps, search, launching, launch counts and pinned tiles.
-// Tiles and counts are saved to ~/.local/state/quickshell/startmenu.json (group names can be edited there).
+// Tiles and counts are saved to ~/.local/state/quickshell/startmenu.json.
 Singleton {
     id: root
 
@@ -21,7 +21,7 @@ Singleton {
     }
 
     property var usage: ({})                        // { id: launch count }
-    // [{ name, tiles: [{ id, size }] }], size: "small" | "medium" | "wide" | "large"; an app is pinned once at most
+    // [{ name, tiles: [{ id, size }] }] (names are not shown), size: "small" | "medium" | "wide" | "large"; an app is pinned once at most
     property var groups: [
         { name: "Everyday", tiles: [
             { id: "firefox", size: "wide" }, { id: "dev.vencord.Vesktop", size: "medium" },
