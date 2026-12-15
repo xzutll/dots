@@ -89,4 +89,4 @@ bindsym $mod+n exec qs ipc call dnd toggle
   - `waybar/` = 공용 부품 (GTK 처럼 글자 폭·줄 높이를 정수 px 로 맞추는 WbText, 모듈 박스, GTK 툴팁, 트레이, cpu/memory/network 등)
 - sway 에 맞춘 부분: hyprland/workspaces·mode·scratchpad → sway 것, 전원 버튼 → `~/.config/sway/scripts/powermenu.sh`,
   Type-2 알림 버튼 → dunst 대신 quickshell 방해 금지 (우클릭 = 마지막 알림 다시 보기)
-- QML 고친 뒤 자동 리로드가 안 되면: `pkill -x qs; swaymsg exec qs`
+- QML 고친 뒤 자동 리로드가 안 되면: `pkill -x qs; swaymsg exec '~/.config/quickshell/run.sh'`

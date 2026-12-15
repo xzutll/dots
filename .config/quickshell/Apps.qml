@@ -34,7 +34,8 @@ Singleton {
         const cmd = Array.from(command)
         Quickshell.execDetached({
             command: app.runInTerminal ? [terminal, "-e"].concat(cmd) : cmd,
-            workingDirectory: app.workingDirectory || home
+            workingDirectory: app.workingDirectory || home,
+            environment: { MALLOC_CONF: null }     // run.sh's setting is for Quickshell only
         })
     }
 

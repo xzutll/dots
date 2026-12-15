@@ -8,7 +8,7 @@ hl.on("hyprland.start", function()
   -- Bar + dashboard + notifications: Quickshell (~/.config/quickshell, shared with sway).
   -- dunst is D-Bus activated; stop it so Quickshell can own the notification name.
   -- Old bar (to go back): hl.exec_cmd("sh ~/.config/hypr/waybar/launch.sh")
-  hl.exec_cmd("systemctl --user stop dunst.service; pkill -x dunst; qs")
+  hl.exec_cmd("systemctl --user stop dunst.service; pkill -x dunst; ~/.config/quickshell/run.sh")
   -- wallpaper: the one picked in the dashboard (~/.local/state/quickshell/wallpaper), else 1.jpg
   hl.exec_cmd(
     "awww-daemon & sleep 1; w=$(cat ~/.local/state/quickshell/wallpaper 2>/dev/null); [ -f \"$w\" ] || w=~/.config/hypr/Wallpaper/1.jpg; ln -sfn \"$w\" ~/.local/state/quickshell/wallpaper-current; awww img \"$w\" --transition-type grow --transition-pos center --transition-duration 2 --transition-fps 165")
