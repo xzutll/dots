@@ -26,6 +26,21 @@ hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up", hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "down" }))
 
+-- Move the active window (SUPER + SHIFT + arrows)
+for _, dir in ipairs({ "left", "right", "up", "down" }) do
+  hl.bind(mainMod .. " + SHIFT + " .. dir, hl.dsp.window.move({ direction = dir }))
+end
+
+-- Resize the active window (SUPER + CTRL + arrows, hold to repeat)
+local step = 40 -- px
+for dir, d in pairs({ left = { -step, 0 }, right = { step, 0 }, up = { 0, -step }, down = { 0, step } }) do
+  hl.bind(
+    mainMod .. " + CTRL + " .. dir,
+    hl.dsp.window.resize({ x = d[1], y = d[2], relative = true }),
+    { repeating = true }
+  )
+end
+
 -- Workspaces 1-10
 for i = 1, 10 do
   local key = i % 10

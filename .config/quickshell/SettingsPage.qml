@@ -27,7 +27,8 @@ ColumnLayout {
         // same transition as the login lines in ~/.config/sway/config and ~/.config/hypr/hyprland.lua
         Quickshell.execDetached(["awww", "img", path, "--transition-type", "grow", "--transition-pos", "center",
                                  "--transition-duration", "2", "--transition-fps", "165"])
-        Quickshell.execDetached(["sh", "-c", 'mkdir -p "$(dirname "$1")" && printf %s "$2" > "$1"', "sh", wallState, path])
+        // $1-current: link that Hyprland's lock screen uses as its background (hyprlock.conf)
+        Quickshell.execDetached(["sh", "-c", 'mkdir -p "$(dirname "$1")" && printf %s "$2" > "$1" && ln -sfn "$2" "$1-current"', "sh", wallState, path])
     }
 
     // qs ipc call settings wallpaper /path/to/image  (same as clicking a thumbnail)

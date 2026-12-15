@@ -36,3 +36,11 @@ hl.window_rule({
   },
   opaque = true,
 })
+
+hl.window_rule({
+  name = "opaque-browsers",
+  match = {
+    class = "^(firefox|chromium.*|google-chrome.*)$",
+  },
+  opaque = true,
+})

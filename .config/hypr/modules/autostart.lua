@@ -11,5 +11,5 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("systemctl --user stop dunst.service; pkill -x dunst; qs")
   -- wallpaper: the one picked in the dashboard (~/.local/state/quickshell/wallpaper), else 1.jpg
   hl.exec_cmd(
-    "awww-daemon & sleep 1; w=$(cat ~/.local/state/quickshell/wallpaper 2>/dev/null); [ -f \"$w\" ] || w=~/.config/hypr/Wallpaper/1.jpg; awww img \"$w\" --transition-type grow --transition-pos center --transition-duration 2 --transition-fps 165")
+    "awww-daemon & sleep 1; w=$(cat ~/.local/state/quickshell/wallpaper 2>/dev/null); [ -f \"$w\" ] || w=~/.config/hypr/Wallpaper/1.jpg; ln -sfn \"$w\" ~/.local/state/quickshell/wallpaper-current; awww img \"$w\" --transition-type grow --transition-pos center --transition-duration 2 --transition-fps 165")
 end)
