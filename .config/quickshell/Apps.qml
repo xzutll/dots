@@ -18,9 +18,10 @@ Singleton {
     property var usage: ({})                        // { id: launch count }
     property var launched: []                       // not counted yet: the list must not reorder while it closes
 
+    // "" when the app has no icon or the icon theme lacks it: its place stays empty
     function iconSource(icon) {
-        if (icon && icon.startsWith("/")) return "file://" + icon
-        return (icon && Quickshell.iconPath(icon, true)) || Quickshell.iconPath("application-x-executable", true)
+        if (!icon) return ""
+        return icon.startsWith("/") ? "file://" + icon : Quickshell.iconPath(icon, true)
     }
 
     // ───────── launching ─────────
