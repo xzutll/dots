@@ -1,6 +1,6 @@
 import QtQuick
 
-// Small popup menu inside the Start menu window (right-click menus, power, account).
+// Small popup menu inside the Start menu window (right-click menus).
 // items: [{ label, icon, run }] or { separator: true }
 Item {
     id: root

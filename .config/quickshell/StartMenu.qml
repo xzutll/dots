@@ -1,10 +1,9 @@
 import QtQuick
-import QtQuick.Effects
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Widgets
 
-// Windows 10 style Start menu (replaces `rofi -show drun`): rail | app list | tiles; typing searches.
+// Windows 10 style Start menu (replaces `rofi -show drun`): app list | tiles; typing searches.
 // Sits flush on the bar's start button: above the bottom bar (Type-1), below the top bar (Type-2).
 //   qs ipc call startmenu toggle        SUPER+R, or the bars' Arch button
 PanelWindow {
@@ -17,14 +16,13 @@ PanelWindow {
     property int listIndex: -1                   // row in StartApps.rows
     property string tileId: ""
     property int resultIndex: 0
-    property bool railOpen: false
     property bool lettersOpen: false
 
     readonly property string query: (input.text + input.preeditText).trim()
     readonly property bool searching: query !== ""
     readonly property var results: StartApps.search(query)
     readonly property var result: results[Math.min(resultIndex, results.length - 1)] || null
-    onQueryChanged: { resultIndex = 0; resultList.positionViewAtBeginning(); lettersOpen = false; railOpen = false }
+    onQueryChanged: { resultIndex = 0; resultList.positionViewAtBeginning(); lettersOpen = false }
 
     function pickScreen() {
         const name = Compositor.focusedMonitorName
@@ -34,7 +32,6 @@ PanelWindow {
     }
     function close() { ShellState.startOpen = false }
     function launch(app) { if (!app) return; close(); StartApps.launch(app) }
-    function run(cmd) { close(); Quickshell.execDetached(cmd) }
 
     function appMenu(app, item, mx, my) {
         const size = StartApps.sizeOf(app.id)
@@ -70,7 +67,6 @@ PanelWindow {
                 win.zone = "list"
                 win.listIndex = -1
                 win.tileId = ""
-                win.railOpen = false
                 win.lettersOpen = false
                 flyout.close()
                 appList.positionViewAtBeginning()
@@ -102,7 +98,6 @@ PanelWindow {
     function goBack() {
         if (flyout.open) flyout.close()
         else if (lettersOpen) lettersOpen = false
-        else if (railOpen) railOpen = false
         else if (input.text !== "") input.clear()
         else close()
     }
@@ -151,10 +146,9 @@ PanelWindow {
 
         Rectangle {
             id: panel
-            readonly property int railWidth: 48
             readonly property int listWidth: 270
             x: stage.fromTop ? 6 : 0
-            width: Math.min(railWidth + listWidth + 12 + tiles.groupWidth * 2 + tiles.groupGap + 12, stage.width - 2 * x)
+            width: Math.min(listWidth + 12 + tiles.groupWidth * 2 + tiles.groupGap + 12, stage.width - 2 * x)
             height: Math.min(660, stage.height - 20)
             y: (stage.fromTop ? 0 : stage.height - height) + (stage.fromTop ? -1 : 1) * (1 - win.progress) * 80
             opacity: Math.min(1, win.progress * 1.5)
@@ -165,7 +159,6 @@ PanelWindow {
             // ════════════ app list ════════════
             Item {
                 id: listPane
-                x: panel.railWidth
                 width: panel.listWidth
                 anchors { top: parent.top; bottom: parent.bottom }
                 anchors.topMargin: stage.fromTop ? searchBox.height : 0
@@ -273,7 +266,7 @@ PanelWindow {
             // ════════════ search results ════════════
             Item {
                 id: searchPane
-                anchors { left: parent.left; leftMargin: panel.railWidth; right: parent.right; top: listPane.top; bottom: listPane.bottom }
+                anchors { left: parent.left; right: parent.right; top: listPane.top; bottom: listPane.bottom }
                 visible: win.searching
 
                 StyledText {
@@ -405,9 +398,8 @@ PanelWindow {
             // ════════════ search box, on the bar's side ════════════
             Rectangle {
                 id: searchBox
-                x: panel.railWidth
                 y: stage.fromTop ? 0 : parent.height - height
-                width: win.searching ? parent.width - x : panel.listWidth
+                width: win.searching ? parent.width : panel.listWidth
                 height: 40
                 color: MenuTheme.surface
 
@@ -437,84 +429,6 @@ PanelWindow {
                         leftPadding: 2
                         text: "Type here to search"
                         color: MenuTheme.subtext
-                    }
-                }
-            }
-
-            // ════════════ rail ════════════
-            MouseArea {   // a click beside the open rail folds it
-                anchors.fill: parent
-                enabled: win.railOpen
-                visible: enabled
-                onPressed: win.railOpen = false
-            }
-            RectangularShadow {
-                anchors.fill: rail
-                visible: rail.width > panel.railWidth
-                blur: 20
-                color: "#66000000"
-            }
-            Rectangle {
-                id: rail
-                width: win.railOpen ? 230 : panel.railWidth
-                height: parent.height
-                clip: true
-                color: width > panel.railWidth ? MenuTheme.bg : "transparent"
-                Behavior on width { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
-
-                component RailButton: Rectangle {
-                    id: rb
-                    property string icon
-                    property string label
-                    property bool bold: false
-                    signal clicked()
-                    width: rail.width
-                    height: 48
-                    color: rbArea.pressed ? MenuTheme.surface2 : rbArea.containsMouse ? MenuTheme.surface : "transparent"
-                    Icon {
-                        width: panel.railWidth
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: rb.icon
-                        size: 20
-                        color: MenuTheme.text
-                    }
-                    StyledText {
-                        x: panel.railWidth + 4
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: rb.label
-                        font.bold: rb.bold
-                        color: MenuTheme.text
-                    }
-                    MouseArea { id: rbArea; anchors.fill: parent; hoverEnabled: true; onClicked: rb.clicked() }
-                }
-
-                RailButton { icon: "menu"; label: "START"; bold: true; onClicked: win.railOpen = !win.railOpen }
-
-                Column {
-                    anchors.bottom: parent.bottom
-                    RailButton {
-                        id: userButton
-                        icon: "person"
-                        label: Quickshell.env("USER") || "User"
-                        onClicked: {
-                            const p = userButton.mapToItem(flyout, 0, 0)
-                            flyout.show([{ label: "Lock", icon: "lock", run: () => win.run(Compositor.lockCommand) },
-                                         { label: "Sign out", icon: "logout", run: () => win.run(Compositor.logoutCommand) }], p.x + 4, p.y - 78)
-                        }
-                    }
-                    RailButton { icon: "description"; label: "Documents"; onClicked: win.run(["sh", "-c", 'xdg-open "$(xdg-user-dir DOCUMENTS)"']) }
-                    RailButton { icon: "image"; label: "Pictures"; onClicked: win.run(["sh", "-c", 'xdg-open "$(xdg-user-dir PICTURES)"']) }
-                    RailButton { icon: "settings"; label: "Settings"; onClicked: { win.close(); ShellState.openSettings() } }
-                    RailButton {
-                        id: powerButton
-                        icon: "power_settings_new"
-                        label: "Power"
-                        onClicked: {
-                            const p = powerButton.mapToItem(flyout, 0, 0)
-                            flyout.show([{ label: "Sleep", icon: "bedtime", run: () => win.run(["systemctl", "suspend"]) },
-                                         { label: "Shut down", icon: "power_settings_new", run: () => win.run(["systemctl", "poweroff"]) },
-                                         { label: "Restart", icon: "restart_alt", run: () => win.run(["systemctl", "reboot"]) }], p.x + 4, p.y - 110)
-                        }
                     }
                 }
             }
