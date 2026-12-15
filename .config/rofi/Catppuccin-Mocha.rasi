@@ -1,6 +1,6 @@
 /* ROFI color theme: Catppuccin Mocha.
  * Same layout as Tokyo-Night.rasi; the accent is lavender like the Quickshell menus (MenuTheme.qml).
- * Only the SUPER+M log out prompt still uses rofi; the app menu is Quickshell's StartMenu.qml. */
+ * Only the SUPER+M log out prompt still uses rofi; the app menu is Quickshell's Launcher.qml. */
 
 * {
     selected-normal-foreground:  rgba ( 30, 30, 46, 100 % );

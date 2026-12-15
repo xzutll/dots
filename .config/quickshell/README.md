@@ -64,14 +64,14 @@ bindsym $mod+n exec qs ipc call dnd toggle
 - 알림 센터 (최신이 위, 액션 버튼, 전체 삭제)
 - Esc 또는 바깥 클릭으로 닫힘
 
-## 4-1. 시작 메뉴 (`SUPER+R` / 바 왼쪽 Arch 버튼)
+## 4-1. 앱 런처 (`SUPER+R` / 바 왼쪽 Arch 버튼)
 
-`rofi -show drun` 대신 쓰는 윈도우 10 스타일 메뉴. `qs ipc call startmenu toggle|open|close|search <text>`
+`rofi -show drun` 대신 쓰는 Caelestia 스타일 런처. 화면 아래 가운데에서 올라옴.
+`qs ipc call launcher toggle|open|close|search <text>`
 
-- `StartMenu.qml` 창·검색, `StartApps.qml` 앱 목록·검색·실행 횟수
-- 바로 타이핑하면 검색 (한글 상태로 쳐도 영문 자판으로 바꿔서 찾음), Enter 실행, 화살표 이동, Esc 닫기
-- 우클릭: 앱별 작업 (New Window 등). 알파벳 제목 클릭 = 글자로 이동
-- 실행 횟수는 `~/.local/state/quickshell/startmenu.json` 에 저장
+- `Launcher.qml` 창·애니메이션, `LauncherItem.qml` 항목, `Apps.qml` 앱 목록·검색·실행 횟수
+- 바로 타이핑하면 검색 (한글 상태로 쳐도 영문 자판으로 바꿔서 찾음), 위/아래·Tab 이동, Enter 실행, Esc 닫기
+- 많이 쓴 앱이 위로 옴. 실행 횟수는 `~/.local/state/quickshell/launcher.json` 에 저장
 
 ## 5. 테마 바꾸기
 

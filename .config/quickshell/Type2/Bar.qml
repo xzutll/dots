@@ -74,7 +74,7 @@ PanelWindow {
             marginLeft: 6
             tooltip: "Applications"
             pointer: true
-            onPressed: b => { if (b === Qt.LeftButton) Shell.ShellState.startOpen = !Shell.ShellState.startOpen }
+            onPressed: b => { if (b === Qt.LeftButton) Shell.ShellState.launcherOpen = !Shell.ShellState.launcherOpen }
         }
 
     }

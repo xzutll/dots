@@ -40,7 +40,7 @@ hl.animation({ leaf = "fadeIn", enabled = true, speed = 1.73, bezier = "decel" }
 hl.animation({ leaf = "fadeOut", enabled = true, speed = 3.5, bezier = "soft" })
 hl.animation({ leaf = "fadeSwitch", enabled = true, speed = 3.03, bezier = "quick" }) -- active / inactive opacity
 
--- LAYERS (bar, dashboard, Start menu, notifications, rofi): fade only, Quickshell does its own movement
+-- LAYERS (bar, dashboard, launcher, notifications, rofi): fade only, Quickshell does its own movement
 hl.animation({ leaf = "layers", enabled = true, speed = 3, bezier = "decel", style = "fade" })
 hl.animation({ leaf = "fadeLayersIn", enabled = true, speed = 1.8, bezier = "decel" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.5, bezier = "soft" })

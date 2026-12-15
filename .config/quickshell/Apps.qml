@@ -3,8 +3,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// Data behind the Start menu: installed apps, search, launching and launch counts.
-// The counts are saved to ~/.local/state/quickshell/startmenu.json.
+// Data behind the launcher (Launcher.qml): installed apps, search, launching and launch counts.
+// The counts are saved to ~/.local/state/quickshell/launcher.json.
 Singleton {
     id: root
 
@@ -16,30 +16,7 @@ Singleton {
         .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()))
 
     property var usage: ({})                        // { id: launch count }
-
-    // ───────── app list: "Most used", then A-Z ─────────
-    readonly property var mostUsed: apps.filter(a => usage[a.id] > 0)
-        .sort((a, b) => usage[b.id] - usage[a.id]).slice(0, 5)
-
-    function letterOf(app) {
-        const c = app.name[0].toUpperCase()
-        return c >= "A" && c <= "Z" ? c : "#"
-    }
-    // [{ header, letter }] and [{ app }] rows
-    readonly property var rows: {
-        const out = []
-        if (mostUsed.length > 0) {
-            out.push({ header: "Most used", letter: "" })
-            for (const a of mostUsed) out.push({ app: a })
-        }
-        const byLetter = {}
-        for (const a of apps) (byLetter[letterOf(a)] = byLetter[letterOf(a)] || []).push(a)
-        for (const l of Object.keys(byLetter).sort()) {
-            out.push({ header: l, letter: l })
-            for (const a of byLetter[l]) out.push({ app: a })
-        }
-        return out
-    }
+    property var launched: []                       // not counted yet: the list must not reorder while it closes
 
     function iconSource(icon) {
         if (icon && icon.startsWith("/")) return "file://" + icon
@@ -48,9 +25,7 @@ Singleton {
 
     // ───────── launching ─────────
     function launch(app) {
-        const u = Object.assign({}, usage)
-        u[app.id] = (u[app.id] || 0) + 1
-        usage = u
+        launched = launched.concat([app.id])
         save.restart()
         exec(app, app.command)
     }
@@ -65,7 +40,7 @@ Singleton {
     // ───────── search: every word has to match the name, description, keywords or command ─────────
     function search(query) {
         const q = query.trim().toLowerCase()
-        if (!q) return []
+        if (!q) return apps.slice().sort((a, b) => (usage[b.id] || 0) - (usage[a.id] || 0))   // most used first, then A-Z
         const found = match(q)
         if (found.length > 0 || !/[ㄱ-ㅣ가-힣]/.test(q)) return found
         // typed while the Korean layout was on: "략ㄷ랱" -> "firefox"
@@ -125,19 +100,26 @@ Singleton {
 
     Timer {
         id: save
-        interval: 300
-        onTriggered: if (root.loaded) stateFile.setText(JSON.stringify({ usage: root.usage }, null, 2) + "\n")
+        interval: 700
+        onTriggered: {
+            if (!root.loaded) return
+            const u = Object.assign({}, root.usage)
+            for (const id of root.launched) u[id] = (u[id] || 0) + 1
+            root.launched = []
+            root.usage = u
+            stateFile.setText(JSON.stringify({ usage: root.usage }, null, 2) + "\n")
+        }
     }
     FileView {
         id: stateFile
-        path: Config.stateDir + "/startmenu.json"
+        path: Config.stateDir + "/launcher.json"
         printErrors: false
         onLoaded: {
             if (root.loaded) return
             try {
                 const s = JSON.parse(text())
                 if (s.usage) root.usage = s.usage
-            } catch (err) { console.warn("startmenu.json:", err) }
+            } catch (err) { console.warn("launcher.json:", err) }
             root.loaded = true
         }
         onLoadFailed: rofiHistory.path = root.home + "/.cache/rofi3.druncache"

@@ -54,14 +54,14 @@ PanelWindow {
         spacing: 6
 
         Mod {
-            tip: tip   // "custom/rofi" -> Start menu (StartMenu.qml)
+            tip: tip   // "custom/rofi" -> launcher (Launcher.qml)
             text: "\u{F08C7}"
             fontSize: 14
             color: Style.blue
             marginTop: 5; marginBottom: 5; marginLeft: 6
             paddingLeft: 6; paddingRight: 10
             pointer: true
-            onPressed: b => { if (b === Qt.LeftButton) Shell.ShellState.startOpen = !Shell.ShellState.startOpen }
+            onPressed: b => { if (b === Qt.LeftButton) Shell.ShellState.launcherOpen = !Shell.ShellState.launcherOpen }
         }
 
         WbModule {   // "custom/separator"
