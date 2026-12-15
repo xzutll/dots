@@ -1,0 +1,17 @@
+@import "~/.config/rofi/config.rasi"
+
+window {
+    width: 400px;
+}
+
+mainbox {
+    children: [ listview ];
+}
+
+listview {
+    lines: 5;
+    columns: 1;
+    padding: 20px 20px 20px 20px;
+    scrollbar: false;
+    fixed-height: true;
+}

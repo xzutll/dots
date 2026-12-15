@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Sway (custom)
+Comment=Sway with the config ported from Hyprland (NVIDIA-ready)
+Exec=/home/Zynkx/.config/sway/start-sway.sh
+Type=Application
+DesktopNames=sway;wlroots
