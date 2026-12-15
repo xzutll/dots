@@ -36,17 +36,27 @@ Singleton {
         return Math.round(b) + " B/s"
     }
 
+    function sample() {
+        stat.reload(); meminfo.reload(); netdev.reload(); uptimeFile.reload()
+        tempProc.running = true
+        if (root.gpuAvailable || root.gpuTries < 2) { root.gpuTries++; gpuProc.running = true }
+    }
+
+    // 대시보드에서만 쓰는 값이라 열려 있는 동안만 조회 (nvidia-smi 포함)
     Timer {
         interval: 2000
-        running: true
+        running: ShellState.dashboardOpen
         repeat: true
         triggeredOnStart: true
-        onTriggered: {
-            stat.reload(); meminfo.reload(); netdev.reload(); uptimeFile.reload()
-            tempProc.running = true
-            if (root.gpuAvailable || root.gpuTries < 2) { root.gpuTries++; gpuProc.running = true }
+        onTriggered: root.sample()
+        onRunningChanged: if (running) {
+            // 닫혀 있던 동안의 평균이 나오지 않게 CPU·네트워크 기준점을 새로 잡음
+            root._lastCpu = null
+            root._lastNet = null
+            secondSample.restart()
         }
     }
+    Timer { id: secondSample; interval: 500; onTriggered: root.sample() }
 
     FileView {
         id: stat

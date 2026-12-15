@@ -38,8 +38,9 @@ Singleton {
     }
 
     // 켜져 있는 동안만 wlsunset 실행 → 끄면 프로세스 종료되면서 색온도 복구
+    // 낮/밤 온도가 사실상 같아 좌표는 의미 없지만, 없으면 일출 계산이 NaN 이 됨
     Process {
         running: root.nightLight
-        command: ["wlsunset", "-T", "4001", "-t", "4000"]
+        command: ["wlsunset", "-T", "4001", "-t", "4000", "-l", "0", "-L", "0"]
     }
 }

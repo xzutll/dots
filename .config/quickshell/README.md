@@ -34,7 +34,7 @@ bindsym $mod+n exec qs ipc call dnd toggle
 `Compositor.qml` 이 자동으로 구분함. 바 종류와 배경화면 선택도 두 세션이 공유.
 
 - 시작: `hl.on("hyprland.start", ...)` 안의 `qs` 줄 (dunst 를 먼저 끔)
-- `SUPER+TAB` = 대시보드, `SUPER+N` = 방해 금지
+- `SUPER+TAB` = 대시보드, `SUPER+N` = 방해 금지, `SUPER+L` = 잠금, `SUPER+M` = 로그아웃 (확인 후)
 - 예전 waybar 로 돌아가기: `qs` 줄을 지우고 주석 처리된 `launch.sh` 줄 살리기
 
 ## 3. waybar → quickshell 대응표
