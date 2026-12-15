@@ -74,7 +74,7 @@ PanelWindow {
             marginLeft: 6
             tooltip: "Applications"
             pointer: true
-            onPressed: b => { if (b === Qt.LeftButton) bar.run("rofi -show drun") }
+            onPressed: b => { if (b === Qt.LeftButton) Shell.ShellState.startOpen = !Shell.ShellState.startOpen }
         }
 
     }

@@ -30,6 +30,7 @@ ShellRoot {
 
     Dashboard {}
     NotifPopups {}
+    StartMenu {}
 
     // qs ipc call bar set Type-2 / qs ipc call bar toggle / qs ipc call bar get
     IpcHandler {
@@ -45,6 +46,15 @@ ShellRoot {
         function toggle(): void { ShellState.toggleDashboard() }
         function open(): void { ShellState.dashboardOpen = true }
         function close(): void { ShellState.dashboardOpen = false }
+    }
+
+    // qs ipc call startmenu toggle  (SUPER+R and the bars' Arch button) / startmenu search fire
+    IpcHandler {
+        target: "startmenu"
+        function toggle(): void { ShellState.startOpen = !ShellState.startOpen }
+        function open(): void { ShellState.startOpen = true }
+        function close(): void { ShellState.startOpen = false }
+        function search(text: string): void { ShellState.startSearch(text) }
     }
 
     // qs ipc call settings toggle  (the dashboard's "Bar & Wallpaper" page)
