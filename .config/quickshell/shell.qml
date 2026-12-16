@@ -58,7 +58,7 @@ ShellRoot {
         function search(text: string): void { ShellState.launcherSearch(text) }
     }
 
-    // qs ipc call settings toggle  (SettingsWindow.qml, the gear on the bar and the dashboard)
+    // qs ipc call settings toggle  (SettingsWindow.qml, the gear on the dashboard)
     IpcHandler {
         target: "settings"
         function toggle(): void { ShellState.toggleSettings() }

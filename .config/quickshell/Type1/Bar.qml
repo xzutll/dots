@@ -9,7 +9,7 @@ import qs as Shell
 // Changed from the waybar original: no sway/window title; the clock sits in the centre and shows
 // the time with the English date + weekday (the dashboard opens from the right-end button);
 // a notification module was added;
-// modules-right reordered to tray, keyboard (from Type-2), cpu, memory, network, pulseaudio, notification, settings, dashboard
+// modules-right reordered to tray, keyboard (from Type-2), cpu, memory, network, pulseaudio, notification, dashboard
 // (the power button became a dashboard button; power actions are in the dashboard).
 PanelWindow {
     id: bar
@@ -131,7 +131,7 @@ PanelWindow {
             .concat(WbCalendar.lines(clock.date, Style.fontSize / 1.2, "monospace", false))
     }
 
-    // ───────── modules-right: tray, keyboard, cpu, memory, network, pulseaudio, notification, settings, dashboard ─────────
+    // ───────── modules-right: tray, keyboard, cpu, memory, network, pulseaudio, notification, dashboard ─────────
     Row {
         id: right
         anchors.right: parent.right
@@ -223,16 +223,6 @@ PanelWindow {
                 if (b === Qt.LeftButton) Shell.ShellState.toggleDashboard()
                 else if (b === Qt.RightButton) Shell.Notifs.dnd = !Shell.Notifs.dnd
             }
-        }
-
-        Mod {
-            tip: tip   // settings window
-            text: "\u{F0493}"
-            color: Style.lavender
-            paddingLeft: 8; paddingRight: 11
-            tooltip: "Settings"
-            pointer: true
-            onPressed: b => { if (b === Qt.LeftButton) Shell.ShellState.toggleSettings() }
         }
 
         Mod {

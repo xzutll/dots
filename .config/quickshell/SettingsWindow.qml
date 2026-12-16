@@ -4,7 +4,7 @@ import Quickshell
 import Quickshell.Wayland
 
 // Settings window in the middle of the screen: menu on the left, the chosen page on the right
-// (layout after github.com/bgibson72/yahr-quickshell). Opened by the gear on the bar or the dashboard.
+// (layout after github.com/bgibson72/yahr-quickshell). Opened by the gear on the dashboard.
 //   qs ipc call settings toggle
 // Only exists while it is open (shell.qml's LazyLoader), so the thumbnails don't stay in memory.
 // A new page: add it to `pages` and to the Loader at the bottom.

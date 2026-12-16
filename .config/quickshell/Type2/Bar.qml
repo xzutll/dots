@@ -215,14 +215,6 @@ PanelWindow {
             onPressed: b => { if (b === Qt.LeftButton) alt = !alt }
         }
 
-        IconMod {   // settings window
-            tip: tip
-            text: "\u{F0493}"
-            tooltip: "Settings"
-            pointer: true
-            onPressed: b => { if (b === Qt.LeftButton) Shell.ShellState.toggleSettings() }
-        }
-
         IconMod {   // dashboard (was "custom/power"; same slot and style)
             tip: tip
             text: "\u{F056E}"
