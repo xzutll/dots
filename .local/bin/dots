@@ -1,4 +1,0 @@
-#!/bin/sh
-# git for the config files in $HOME; the repository lives in ~/.dotfiles (local only, no remote)
-#   dots status | dots diff | dots add <file> | dots commit -am "message" | dots log --oneline
-exec git --git-dir="$HOME/.dotfiles" --work-tree="$HOME" "$@"
