@@ -16,13 +16,10 @@ Singleton {
     readonly property color accent: "#b4befe"      // lavender — the only accent
 
     readonly property string font: "JetBrainsMono Nerd Font"
-    readonly property string iconFont: "Material Symbols Rounded"
 
-    readonly property int barHeight: 40
     readonly property int barMargin: 8
     readonly property int radius: 3               // the bar's module radius
     readonly property int radiusCard: 6
 
     readonly property int animFast: 160
-    readonly property int animMed: 320
 }

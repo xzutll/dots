@@ -20,7 +20,6 @@ Singleton {
     property real rxRate: 0       // B/s
     property real txRate: 0
     property real uptime: 0       // s
-    property string hostname: ""
 
     property var _lastCpu: null
     property var _lastNet: null
@@ -117,11 +116,6 @@ Singleton {
         id: uptimeFile
         path: "/proc/uptime"
         onLoaded: root.uptime = parseFloat(text())
-    }
-
-    FileView {
-        path: "/etc/hostname"
-        onLoaded: root.hostname = text().trim()
     }
 
     // k10temp(Ryzen) / coretemp(Intel) 자동 탐색

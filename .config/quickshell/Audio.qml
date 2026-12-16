@@ -23,7 +23,6 @@ Singleton {
 
     function clamp(v) { return Math.max(0, Math.min(1, v)) }
     function setVolume(v) { if (!ready) return; sink.audio.muted = false; sink.audio.volume = clamp(v) }
-    function toggleMute() { if (ready) sink.audio.muted = !sink.audio.muted }
     function setMicVolume(v) { if (!micReady) return; mic.audio.muted = false; mic.audio.volume = clamp(v) }
     function toggleMic() { if (micReady) mic.audio.muted = !mic.audio.muted }
 

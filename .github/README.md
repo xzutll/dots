@@ -305,7 +305,6 @@ Without an NVIDIA card, skip these packages and remove `LIBVA_DRIVER_NAME` and `
 | Package | When you need it |
 |---|---|
 | `bluez`, `bluez-utils` | Bluetooth toggle on the dashboard, if you have a Bluetooth adapter. Then run `sudo systemctl enable --now bluetooth` |
-| `waybar`, `dunst` | Only to go back to the old bar (`~/.config/hypr/waybar`) |
 | `cuda` | Only if you use CUDA; `.zshrc` sets its path |
 
 ### Check for missing packages

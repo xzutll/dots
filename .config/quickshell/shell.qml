@@ -7,7 +7,7 @@ import qs.Type1 as Type1
 import qs.Type2 as Type2
 
 // 진입점: qs 로 실행 (~/.config/quickshell/shell.qml)
-// 어떤 바를 쓸지는 Config.qml 의 barType (waybar launch.sh 의 WAYBAR_DIR 와 같은 역할)
+// 어떤 바를 쓸지는 Config.qml 의 barType
 ShellRoot {
     Variants {
         model: Quickshell.screens
