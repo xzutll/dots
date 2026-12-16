@@ -37,7 +37,7 @@ A Catppuccin Mocha desktop for Arch Linux, built on Hyprland and Quickshell
 | **Shell UI** | Quickshell |
 | **Terminal** | kitty |
 | **Shell** | zsh + Oh My Zsh |
-| **File manager** | Dolphin |
+| **File manager** | Thunar |
 | **Lock screen** | hyprlock |
 | **Wallpaper** | awww |
 | **Input method** | fcitx5 (Hangul) |
@@ -57,7 +57,7 @@ sudo pacman -Syu --needed \
   quickshell qt6-declarative qt6-svg qt6-wayland awww libnotify \
   networkmanager iproute2 pipewire pipewire-pulse wireplumber pavucontrol playerctl brightnessctl wlsunset \
   grim slurp swappy wl-clipboard \
-  kitty btop dolphin zsh git \
+  kitty btop thunar zsh git \
   fcitx5 fcitx5-hangul fcitx5-gtk fcitx5-qt fcitx5-configtool \
   qt6ct adw-gtk-theme adwaita-icon-theme adwaita-cursors breeze-icons glib2 gsettings-desktop-schemas \
   ttf-jetbrains-mono-nerd ttf-material-symbols-variable noto-fonts noto-fonts-cjk noto-fonts-emoji adwaita-fonts \
@@ -246,7 +246,7 @@ What each package is for:
 | Package | Used for |
 |---|---|
 | `kitty` | Terminal (`SUPER+Q`); also runs terminal apps from the launcher |
-| `dolphin` | File manager (`SUPER+E`) |
+| `thunar` | File manager (`SUPER+E`) |
 | `btop` | Opens when the CPU or RAM module is clicked |
 | `zsh`, Oh My Zsh | Shell (theme `robbyrussell`, plugin `git`) |
 | `git` | Managing the dotfiles |
@@ -317,7 +317,7 @@ No output means everything is installed. Leave out the last line's NVIDIA packag
 pacman -T hyprland hyprlock hyprpolkitagent xdg-desktop-portal-hyprland xdg-desktop-portal-gtk sddm polkit \
   quickshell qt6-declarative qt6-svg qt6-wayland awww libnotify \
   networkmanager iproute2 pipewire pipewire-pulse wireplumber pavucontrol playerctl brightnessctl wlsunset \
-  grim slurp swappy wl-clipboard kitty btop dolphin zsh git \
+  grim slurp swappy wl-clipboard kitty btop thunar zsh git \
   fcitx5 fcitx5-hangul fcitx5-gtk fcitx5-qt fcitx5-configtool \
   qt6ct adw-gtk-theme adwaita-icon-theme adwaita-cursors breeze-icons glib2 gsettings-desktop-schemas \
   ttf-jetbrains-mono-nerd ttf-material-symbols-variable noto-fonts noto-fonts-cjk noto-fonts-emoji adwaita-fonts \
