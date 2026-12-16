@@ -31,7 +31,7 @@ exec fcitx5
 # MALLOC_CONF: jemalloc settings (no huge pages, freed memory returned quickly); without them qs uses ~100 MB more.
 exec "systemctl --user stop dunst.service; pkill -x dunst; MALLOC_CONF=thp:never,narenas:2,dirty_decay_ms:1000,muzzy_decay_ms:0,background_thread:true qs"
 # wallpaper: the one picked in Quickshell Settings (~/.local/state/quickshell/wallpaper), else 1.jpg
-exec "awww-daemon & sleep 1; w=$(cat ~/.local/state/quickshell/wallpaper 2>/dev/null); [ -f \"$w\" ] || w=~/.config/sway/Wallpaper/1.jpg; awww img \"$w\" --transition-type grow --transition-pos center --transition-duration 2 --transition-fps 165"
+exec "awww-daemon & sleep 1; w=$(cat ~/.local/state/quickshell/wallpaper 2>/dev/null); [ -f \"$w\" ] || w=~/.config/hypr/Wallpaper/1.jpg; awww img \"$w\" --transition-type grow --transition-pos center --transition-duration 2 --transition-fps 165"
 # active/inactive opacity, opaque mpv/gimp, dwindle-like auto split
 exec $scripts/window-rules.py
 

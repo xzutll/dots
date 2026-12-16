@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell.Widgets
 
-// Settings > Wallpaper: thumbnails of ~/.config/sway/Wallpaper, a click sets one (Wallpapers.qml)
+// Settings > Wallpaper: thumbnails of ~/.config/hypr/Wallpaper, a click sets one (Wallpapers.qml)
 ColumnLayout {
     spacing: 10
 

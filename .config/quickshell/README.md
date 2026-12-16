@@ -80,7 +80,7 @@ Type-1 모듈 (왼쪽부터):
 
 대시보드의 톱니바퀴로 엶. 왼쪽 메뉴에서 고르고, 누르면 바로 적용되고 저장됨. Esc, X, 바깥 클릭으로 닫힘.
 
-- Wallpaper: `~/.config/sway/Wallpaper` 의 그림 중에서 선택. 두 세션이 같이 쓰고 Hyprland 잠금 화면에도 적용됨
+- Wallpaper: `~/.config/hypr/Wallpaper` 의 그림 중에서 선택. 두 세션이 같이 쓰고 Hyprland 잠금 화면에도 적용됨
   (`~/.local/state/quickshell/wallpaper`, 잠금 화면은 `wallpaper-current` 링크)
 - Bar: 바 종류, 시계 24/12시간제, 모듈 켜고 끄기 (`~/.local/state/quickshell/settings.json`)
 

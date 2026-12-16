@@ -3,15 +3,15 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// The wallpapers in ~/.config/sway/Wallpaper and the one in use (Settings window, "Wallpaper" page).
-// The choice is saved to ~/.local/state/quickshell/wallpaper, which the startup lines of sway and Hyprland read.
+// The wallpapers in ~/.config/hypr/Wallpaper and the one in use (Settings window, "Wallpaper" page).
+// The choice is saved to ~/.local/state/quickshell/wallpaper, which the startup lines of Hyprland and sway read.
 Singleton {
     id: root
     property var list: []
     property string current: ""
 
     readonly property string home: Quickshell.env("HOME")
-    readonly property string dir: home + "/.config/sway/Wallpaper"
+    readonly property string dir: home + "/.config/hypr/Wallpaper"
     readonly property string stateFile: Config.stateDir + "/wallpaper"
 
     function rescan() { scan.running = true }
@@ -19,7 +19,7 @@ Singleton {
     // also: qs ipc call settings wallpaper /path/to/image
     function set(path) {
         current = path
-        // same transition as the login lines in ~/.config/sway/config and ~/.config/hypr/modules/autostart.lua
+        // same transition as the login lines in ~/.config/hypr/modules/autostart.lua
         Quickshell.execDetached(["awww", "img", path, "--transition-type", "grow", "--transition-pos", "center",
                                  "--transition-duration", "2", "--transition-fps", "165"])
         // $1-current: link that Hyprland's lock screen uses as its background (hyprlock.conf)
