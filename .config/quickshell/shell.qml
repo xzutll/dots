@@ -41,7 +41,7 @@ ShellRoot {
         function toggle(): void { Config.barVisible = !Config.barVisible }
     }
 
-    // sway / Hyprland 키바인딩에서 호출:  qs ipc call dashboard toggle
+    // Hyprland 키바인딩에서 호출:  qs ipc call dashboard toggle
     IpcHandler {
         target: "dashboard"
         function toggle(): void { ShellState.toggleDashboard() }

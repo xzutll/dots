@@ -5,7 +5,7 @@ import qs as Shell
 import qs.waybar
 
 // Port of ~/.config/hypr/waybar/Type-2 (config.jsonc + style.css + scripts/).
-// hyprland/workspaces -> Hyprland or sway workspaces (Compositor.qml), dunst -> Quickshell's notification server,
+// hyprland/workspaces -> Compositor.qml, dunst -> Quickshell's notification server,
 // custom/power -> a dashboard button (power actions are in the dashboard).
 PanelWindow {
     id: bar
@@ -24,7 +24,7 @@ PanelWindow {
 
     SystemClock { id: clock; precision: SystemClock.Minutes }
 
-    // window#waybar (waybar had 0.92; 0.9 = sway's active_opacity, window-rules.py)
+    // window#waybar (waybar had 0.92; 0.9 = active_opacity in hypr/modules/appearance.lua)
     Rectangle {
         anchors.fill: parent
         color: Qt.alpha(Style.bg, 0.9)

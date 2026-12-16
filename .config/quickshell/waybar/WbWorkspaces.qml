@@ -5,7 +5,7 @@ import qs as Shell
 
 // "hyprland/workspaces": the workspaces of a screen, sorted by number, plus the
 // persistent ones ("persistent-workspaces": { "*": N } => 1..N).
-// Works on Hyprland and sway; the compositor-specific part is ../Compositor.qml.
+// The part that talks to Hyprland is ../Compositor.qml.
 Singleton {
     id: root
 

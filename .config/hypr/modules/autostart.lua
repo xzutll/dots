@@ -5,7 +5,7 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3'")
   hl.exec_cmd("systemctl --user start hyprpolkitagent")
   hl.exec_cmd("fcitx5")
-  -- Bar + dashboard + notifications: Quickshell (~/.config/quickshell, shared with sway).
+  -- Bar + dashboard + notifications: Quickshell (~/.config/quickshell).
   -- dunst is D-Bus activated; stop it so Quickshell can own the notification name.
   -- Old bar (to go back): hl.exec_cmd("sh ~/.config/hypr/waybar/launch.sh")
   -- MALLOC_CONF: jemalloc settings (no huge pages, freed memory returned quickly); without them qs uses ~100 MB more.

@@ -5,8 +5,8 @@ import qs.waybar
 import qs as Shell
 
 // Based on ~/.config/hypr/waybar/Type-1 (config.jsonc + style.css).
-// hyprland/workspaces -> Hyprland or sway workspaces (Compositor.qml).
-// Changed from the waybar original: no sway/window title; the clock sits in the centre and shows
+// hyprland/workspaces -> Compositor.qml.
+// Changed from the waybar original: no window title; the clock sits in the centre and shows
 // the time with the English date + weekday (the dashboard opens from the right-end button);
 // a notification module was added;
 // modules-right reordered to tray, keyboard (from Type-2), cpu, memory, network, pulseaudio, notification, dashboard
@@ -28,7 +28,7 @@ PanelWindow {
     SystemClock { id: clock; precision: SystemClock.Minutes }
 
     // window#waybar { alpha(@bar-bg, 0.6) }  +  window#waybar > box { alpha(@bar-bg, 0.9) } gave 0.96;
-    // the box layer is 0.75 now so the two together are 0.9 = sway's active_opacity (window-rules.py)
+    // the box layer is 0.75 now so the two together are 0.9 = active_opacity in hypr/modules/appearance.lua
     Rectangle { anchors.fill: parent; color: Qt.alpha(Style.barBg, 0.6) }
     Rectangle { anchors.fill: parent; color: Qt.alpha(Style.barBg, 0.75) }
 

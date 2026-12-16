@@ -7,7 +7,7 @@ import Quickshell
 // two text shades and a single accent (lavender, the bar clock's colour).
 Singleton {
     readonly property color bg: "#1e1e2e"          // @bar-bg
-    readonly property color bgAlpha: "#E61E1E2E"     // 0.9 = sway active_opacity (window-rules.py)
+    readonly property color bgAlpha: "#E61E1E2E"     // 0.9 = active_opacity in hypr/modules/appearance.lua
     readonly property color surface: "#313244"     // @mod-bg: chips, tiles, tracks
     readonly property color surface2: "#45475a"    // hover
     readonly property color overlay: "#585b70"     // faint icons

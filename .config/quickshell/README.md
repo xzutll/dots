@@ -1,7 +1,7 @@
-# Hyprland / Sway용 Quickshell 바 + 대시보드
+# Hyprland용 Quickshell 바 + 대시보드
 
-바, 대시보드, 알림, 앱 런처를 Quickshell 하나로 띄움. Hyprland 와 Sway 가 이 폴더를 같이 쓰고,
-세션마다 다른 부분(워크스페이스, 잠금, 로그아웃, 포커스된 모니터)은 `Compositor.qml` 이 자동으로 구분함.
+바, 대시보드, 알림, 앱 런처를 Quickshell 하나로 띄움. Hyprland 전용이고,
+Hyprland 와 주고받는 부분(워크스페이스, 잠금, 로그아웃, 포커스된 모니터)은 `Compositor.qml` 에 있음.
 
 ## 1. 패키지
 
@@ -21,8 +21,7 @@ yay -S ttf-material-symbols-variable-git   # 아이콘 폰트 (필수)
 MALLOC_CONF=thp:never,narenas:2,dirty_decay_ms:1000,muzzy_decay_ms:0,background_thread:true qs
 ```
 
-- Hyprland: `~/.config/hypr/modules/autostart.lua`
-- Sway: `~/.config/sway/config`
+자동 실행 줄은 `~/.config/hypr/modules/autostart.lua` 에 있음.
 
 `MALLOC_CONF` 는 메모리 할당기(jemalloc) 설정. 없이 그냥 `qs` 로 켜도 똑같이 동작하지만 메모리를 100MB 쯤 더 씀.
 켤 때만 읽으므로 바꾼 뒤에는 `qs` 를 다시 켜야 함.
@@ -31,7 +30,7 @@ QML 을 고치면 자동으로 다시 불러옴. 안 되면 `pkill -x qs` 후 �
 
 ## 3. 단축키와 명령
 
-단축키는 Hyprland `modules/keybinds.lua`, Sway `config` 에 있음.
+단축키는 `~/.config/hypr/modules/keybinds.lua` 에 있음.
 
 | 단축키 | 명령 | 동작 |
 |---|---|---|
@@ -80,7 +79,7 @@ Type-1 모듈 (왼쪽부터):
 
 대시보드의 톱니바퀴로 엶. 왼쪽 메뉴에서 고르고, 누르면 바로 적용되고 저장됨. Esc, X, 바깥 클릭으로 닫힘.
 
-- Wallpaper: `~/.config/hypr/Wallpaper` 의 그림 중에서 선택. 두 세션이 같이 쓰고 Hyprland 잠금 화면에도 적용됨
+- Wallpaper: `~/.config/hypr/Wallpaper` 의 그림 중에서 선택. 잠금 화면에도 적용됨
   (`~/.local/state/quickshell/wallpaper`, 잠금 화면은 `wallpaper-current` 링크)
 - Bar: 바 종류, 시계 24/12시간제, 모듈 켜고 끄기 (`~/.local/state/quickshell/settings.json`)
 
@@ -100,7 +99,7 @@ Caelestia 스타일. 화면 아래 가운데에서 올라옴. Quickshell 이 꺼
 |---|---|
 | `shell.qml` | 시작점, IPC 명령 |
 | `Config.qml`, `ShellState.qml` | 저장되는 바 설정 / 열림 상태 |
-| `Compositor.qml` | Hyprland 와 Sway 차이 |
+| `Compositor.qml` | Hyprland 연결 (워크스페이스, 잠금, 로그아웃) |
 | `Type1/`, `Type2/` | 바 (`Bar.qml` = 모듈, `Style.qml` = 색) |
 | `waybar/` | 두 바가 같이 쓰는 부품 |
 | `Dashboard.qml` | 대시보드 |
