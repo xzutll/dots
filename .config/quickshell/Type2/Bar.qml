@@ -99,8 +99,8 @@ PanelWindow {
                 x: 2
                 height: parent.height
                 Repeater {
-                    // "format": "{name}", "persistent-workspaces": { "*": 2 }, "sort-by-number": true
-                    model: ScriptModel { values: WbWorkspaces.names(bar.screen, 2) }
+                    // "format": "{name}", "sort-by-number": true
+                    model: ScriptModel { values: WbWorkspaces.names(bar.screen, 0) }
                     delegate: Item {
                         id: btn
                         required property string modelData
