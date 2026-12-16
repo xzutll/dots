@@ -1,92 +1,107 @@
-# Sway / Hyprland용 Quickshell 바 + 대시보드
+# Hyprland / Sway용 Quickshell 바 + 대시보드
 
-`~/.config/quickshell/` 에 이 폴더 내용을 그대로 넣고 `qs` 로 실행.
+바, 대시보드, 알림, 앱 런처를 Quickshell 하나로 띄움. Hyprland 와 Sway 가 이 폴더를 같이 쓰고,
+세션마다 다른 부분(워크스페이스, 잠금, 로그아웃, 포커스된 모니터)은 `Compositor.qml` 이 자동으로 구분함.
 
 ## 1. 패키지
 
 ```bash
 sudo pacman -S quickshell ttf-jetbrains-mono-nerd networkmanager bluez-utils \
-  pipewire-pulse pavucontrol wlsunset grim slurp wl-clipboard libnotify btop nvtop
+  pipewire-pulse pavucontrol wlsunset grim slurp wl-clipboard libnotify btop hyprlock
 yay -S ttf-material-symbols-variable-git   # 아이콘 폰트 (필수)
 ```
 
-## 2. sway 설정 (`~/.config/sway/config`)
+그 밖에 쓰는 것: `awww`(배경화면), `fcitx5`(한/영 표시), `kitty`(터미널 앱 실행), `nvidia-smi`(GPU 사용량, 없으면 숨김).
 
-```
-# 기존 bar { ... swaybar_command waybar ... } 블록은 지우기
-# mako / dunst 를 exec 하던 줄도 지우기 (알림은 quickshell이 받음)
+## 2. 실행
 
-exec qs
+로그인할 때 자동으로 켜짐. dunst 를 먼저 끄고(알림은 Quickshell 이 받음) 아래 명령을 실행함.
 
-bindsym $mod+a exec qs ipc call dashboard toggle
-bindsym $mod+n exec qs ipc call dnd toggle
-
-# (SwayFX 쓰면) 블러 + 둥근 모서리
-# layer_effects "quickshell-bar" blur enable; corner_radius 18
-# layer_effects "quickshell-dashboard" blur enable
+```bash
+MALLOC_CONF=thp:never,narenas:2,dirty_decay_ms:1000,muzzy_decay_ms:0,background_thread:true qs
 ```
 
-설정 다시 불러오기: `swaymsg reload`. QML 고치면 quickshell이 자동으로 다시 불러옴.
+- Hyprland: `~/.config/hypr/modules/autostart.lua`
+- Sway: `~/.config/sway/config`
 
-## 2-1. Hyprland 설정 (`~/.config/hypr/modules/autostart.lua`, 단축키는 `modules/keybinds.lua`)
+`MALLOC_CONF` 는 메모리 할당기(jemalloc) 설정. 없이 그냥 `qs` 로 켜도 똑같이 동작하지만 메모리를 100MB 쯤 더 씀.
+켤 때만 읽으므로 바꾼 뒤에는 `qs` 를 다시 켜야 함.
 
-같은 폴더를 Hyprland 에서도 그대로 씀. 세션마다 다른 부분(워크스페이스, 잠금, 로그아웃, 포커스된 모니터)은
-`Compositor.qml` 이 자동으로 구분함. 바 종류와 배경화면 선택도 두 세션이 공유.
+QML 을 고치면 자동으로 다시 불러옴. 안 되면 `pkill -x qs` 후 위 명령으로 다시 켜기.
 
-- 시작: `hl.on("hyprland.start", ...)` 안의 `qs` 줄 (dunst 를 먼저 끔)
-- `SUPER+TAB` = 대시보드, `SUPER+N` = 방해 금지, `SUPER+L` = 잠금, `SUPER+M` = 로그아웃 (확인 후)
-- 예전 waybar 로 돌아가기: `qs` 줄을 지우고 주석 처리된 `launch.sh` 줄 살리기
+## 3. 단축키와 명령
 
-## 3. waybar → quickshell 대응표
+단축키는 Hyprland `modules/keybinds.lua`, Sway `config` 에 있음.
 
-| waybar 모듈 | 여기서 |
+| 단축키 | 명령 | 동작 |
+|---|---|---|
+| `SUPER+TAB` | `qs ipc call dashboard toggle` | 대시보드 (`open`, `close` 도 됨) |
+| `SUPER+R` | `qs ipc call launcher toggle` | 앱 런처 (`open`, `close`, `search <글자>`) |
+| `SUPER+N` | `qs ipc call dnd toggle` | 방해 금지 |
+| | `qs ipc call settings toggle` | 대시보드의 Bar & Wallpaper 화면 (`open`, `close`) |
+| | `qs ipc call settings wallpaper <경로>` | 배경화면 바꾸기 |
+| | `qs ipc call bar set Type-2` | 바 종류 바꾸기 (`get` = 지금 종류) |
+| | `qs ipc call bar toggle` | 바 숨기기 / 보이기 |
+
+## 4. 바
+
+예전 waybar 설정(`~/.config/hypr/waybar/Type-N`)을 옮긴 것. `Type-1`(기본, 아래쪽)과 `Type-2`(위쪽)가 있음.
+대시보드 → Bar & Wallpaper → Bar 탭에서 고르면 `~/.local/state/quickshell/settings.json` 에 저장됨.
+
+Type-1 모듈 (왼쪽부터):
+
+| 모듈 | 동작 |
 |---|---|
-| sway/workspaces | `Workspaces.qml` (휠 이동, 미끄러지는 활성 표시) |
-| sway/window | `Bar.qml` 창 제목 |
-| clock | `Bar.qml` 가운데 시계: 시간 + 영어 날짜·요일 (Type-1) |
-| mpris | `Bar.qml` 미디어 알약 (클릭 재생/정지, 휠 이전/다음) |
-| tray | `Tray.qml` |
-| cpu / memory | CPU·RAM 알약 (클릭 → btop) |
-| custom/gpu | GPU 알약 (nvidia-smi, 클릭 → nvtop) |
-| network | 네트워크 알약 (클릭 → nmtui) |
-| pulseaudio | 볼륨 알약 (클릭 음소거, 우클릭 pavucontrol, 휠 ±5%) |
-| custom/notification | 알림 알약 (우클릭 방해 금지) |
-| custom/power | 전원 알약 → 대시보드 |
+| Arch 버튼 | 앱 런처 |
+| 워크스페이스 | 클릭 = 이동 |
+| 시계 (가운데) | 마우스를 올리면 달력 |
+| 트레이 | |
+| 한/영 | 클릭 = 전환 |
+| CPU, RAM | 클릭 = btop |
+| 네트워크 | 클릭 = 인터페이스와 IP 표시 |
+| 볼륨 | 클릭 = pavucontrol, 휠 = 1% 씩 |
+| 알림 | 클릭 = 대시보드, 우클릭 = 방해 금지 |
+| 대시보드 버튼 | 대시보드 |
 
-## 4. 대시보드 (`$mod+Tab` / 바 오른쪽 끝 대시보드 버튼)
+예전 waybar 로 돌아가기: 자동 실행의 `qs` 줄을 지우고 그 위에 주석으로 적힌 `launch.sh` 줄 살리기.
 
-- 프로필(`~/.face`), 인사말, 가동 시간, 잠금/로그아웃/재부팅/종료 (두 번 눌러야 실행)
-- 빠른 토글: Wi-Fi, 블루투스, 방해 금지, 야간 모드, 마이크, 스크린샷
-- 볼륨/마이크 슬라이더
-- CPU / RAM / GPU / 온도 링 게이지, 실시간 업·다운 속도, VRAM
-- 그라데이션 시계 + 한국어 달력
-- 앨범아트 블러 미디어 카드
-- 알림 센터 (최신이 위, 액션 버튼, 전체 삭제)
+## 5. 대시보드
+
+- 프로필(`~/.face`), 인사말, 가동 시간
+- 잠금 / 로그아웃 / 재부팅 / 종료 (잠금 말고는 두 번 눌러야 실행)
+- 토글: Wi-Fi, 블루투스, 방해 금지, 야간 모드, 마이크, 스크린샷
+- 볼륨 / 마이크 슬라이더
+- CPU, RAM, GPU, VRAM, 온도, 업·다운 속도 (열려 있는 동안만 조회)
+- 시계, 달력, 미디어 카드
+- 알림 목록 (최신이 위, 최대 50개, 다시 켜도 남음)
+- Bar & Wallpaper: 바 종류와 배경화면(`~/.config/sway/Wallpaper`) 선택. 고른 배경화면은 두 세션이 같이 쓰고
+  Hyprland 잠금 화면에도 적용됨 (`~/.local/state/quickshell/wallpaper-current` 링크)
 - Esc 또는 바깥 클릭으로 닫힘
 
-## 4-1. 앱 런처 (`SUPER+R` / 바 왼쪽 Arch 버튼)
+## 6. 앱 런처
 
-`rofi -show drun` 대신 쓰는 Caelestia 스타일 런처. 화면 아래 가운데에서 올라옴.
-`qs ipc call launcher toggle|open|close|search <text>`
+Caelestia 스타일. 화면 아래 가운데에서 올라옴. Quickshell 이 꺼져 있으면 단축키가 `rofi -show drun` 을 대신 띄움.
 
-- `Launcher.qml` 창·애니메이션, `LauncherItem.qml` 항목, `Apps.qml` 앱 목록·검색·실행 횟수
-- 바로 타이핑하면 검색 (한글 상태로 쳐도 영문 자판으로 바꿔서 찾음), 위/아래·Tab 이동, Enter 실행, Esc 닫기
+- 바로 타이핑하면 검색 (한글 상태로 쳐도 영문 자판으로 바꿔서 찾음)
+- 위/아래·Tab 이동, Enter 실행, Esc 닫기
 - 많이 쓴 앱이 위로 옴. 실행 횟수는 `~/.local/state/quickshell/launcher.json` 에 저장
 
-## 5. 테마 바꾸기
+## 7. 파일
 
-색·폰트·바 높이는 전부 `Theme.qml` 한 파일에 있음.
+| 파일 | 내용 |
+|---|---|
+| `shell.qml` | 시작점, IPC 명령 |
+| `Config.qml`, `ShellState.qml` | 저장되는 바 설정 / 열림 상태 |
+| `Compositor.qml` | Hyprland 와 Sway 차이 |
+| `Type1/`, `Type2/` | 바 (`Bar.qml` = 모듈, `Style.qml` = 색) |
+| `waybar/` | 두 바가 같이 쓰는 부품 |
+| `Dashboard.qml`, `SettingsPage.qml` | 대시보드와 Bar & Wallpaper 화면 |
+| `Launcher.qml`, `LauncherItem.qml`, `Apps.qml` | 런처 창, 항목, 검색·실행 |
+| `Notifs.qml`, `NotifPopups.qml`, `NotifCard.qml` | 알림 서버, 팝업, 카드 |
+| `SysInfo.qml`, `Net.qml`, `Audio.qml`, `Media.qml`, `Controls.qml` | 대시보드에 나오는 값과 토글 |
 
-## 6. waybar Type-1/2 이식본 (2026-12-09 추가)
+## 8. 색 바꾸기
 
-`~/.config/hypr/waybar/Type-N` 을 그대로 옮긴 바. 모듈·클릭 동작·툴팁·크기(px)까지 waybar 와 같게 맞춤.
-
-- 고르기: `Config.qml` 의 `barType` — `"Type-1"`(기본) / `"Type-2"` (Type-3 은 삭제함; 원래 들어 있던 "Default" 바도 삭제함, 원본은 ~/Downloads/quickshell-sway.tar.gz)
-  - 바꾸기: 대시보드 톱니바퀴 → Settings → Bar 탭, 또는 `qs ipc call bar set Type-2` (~/.local/state/quickshell/settings.json 에 저장돼 재시작해도 유지)
-  - 숨기기/보이기 (waybar SIGUSR1): `qs ipc call bar toggle`
-- 폴더: `Type1/` `Type2/` (QML 모듈 이름에 `-` 를 못 써서 하이픈 없음)
-  - `Bar.qml` = config.jsonc, `Style.qml` = style.css 색상
-  - `waybar/` = 공용 부품 (GTK 처럼 글자 폭·줄 높이를 정수 px 로 맞추는 WbText, 모듈 박스, GTK 툴팁, 트레이, cpu/memory/network 등)
-- sway 에 맞춘 부분: hyprland/workspaces·mode·scratchpad → sway 것, 전원 버튼 → `~/.config/sway/scripts/powermenu.sh`,
-  Type-2 알림 버튼 → dunst 대신 quickshell 방해 금지 (우클릭 = 마지막 알림 다시 보기)
-- QML 고친 뒤 자동 리로드가 안 되면: `pkill -x qs; swaymsg exec '~/.config/quickshell/run.sh'`
+- 대시보드, 런처, 알림: `MenuTheme.qml`
+- 바: `Type1/Style.qml`, `Type2/Style.qml`
+- `Theme.qml`: 따로 색을 정하지 않은 글자와 아이콘의 기본값

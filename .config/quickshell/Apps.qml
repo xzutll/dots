@@ -35,7 +35,7 @@ Singleton {
         Quickshell.execDetached({
             command: app.runInTerminal ? [terminal, "-e"].concat(cmd) : cmd,
             workingDirectory: app.workingDirectory || home,
-            environment: { MALLOC_CONF: null }     // run.sh's setting is for Quickshell only
+            environment: { MALLOC_CONF: null }     // set for Quickshell only (autostart line)
         })
     }
 
