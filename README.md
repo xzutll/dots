@@ -57,7 +57,7 @@ sudo pacman -Syu --needed \
   quickshell qt6-declarative qt6-svg qt6-wayland awww libnotify \
   networkmanager iproute2 pipewire pipewire-pulse wireplumber pavucontrol playerctl brightnessctl wlsunset \
   grim slurp swappy wl-clipboard \
-  kitty btop thunar zsh git \
+  kitty btop fastfetch thunar zsh git \
   fcitx5 fcitx5-hangul fcitx5-gtk fcitx5-qt fcitx5-configtool \
   qt6ct adw-gtk-theme adwaita-icon-theme adwaita-cursors breeze-icons glib2 gsettings-desktop-schemas \
   ttf-jetbrains-mono-nerd ttf-material-symbols-variable noto-fonts noto-fonts-cjk noto-fonts-emoji adwaita-fonts \
@@ -172,6 +172,7 @@ All of them are in `~/.config/hypr/modules/keybinds.lua`.
 │   └── Wallpaper           # wallpapers
 ├── quickshell              # bar, dashboard, launcher, notifications
 ├── kitty
+├── fastfetch
 ├── fcitx5
 ├── qt6ct
 └── gtk-3.0, gtk-4.0
@@ -248,6 +249,7 @@ What each package is for:
 | `kitty` | Terminal (`SUPER+Q`); also runs terminal apps from the launcher |
 | `thunar` | File manager (`SUPER+E`) |
 | `btop` | Opens when the CPU or RAM module is clicked |
+| `fastfetch` | System info in the terminal |
 | `zsh`, Oh My Zsh | Shell (theme `robbyrussell`, plugin `git`) |
 | `git` | Managing the dotfiles |
 
@@ -317,7 +319,7 @@ No output means everything is installed. Leave out the last line's NVIDIA packag
 pacman -T hyprland hyprlock hyprpolkitagent xdg-desktop-portal-hyprland xdg-desktop-portal-gtk sddm polkit \
   quickshell qt6-declarative qt6-svg qt6-wayland awww libnotify \
   networkmanager iproute2 pipewire pipewire-pulse wireplumber pavucontrol playerctl brightnessctl wlsunset \
-  grim slurp swappy wl-clipboard kitty btop thunar zsh git \
+  grim slurp swappy wl-clipboard kitty btop fastfetch thunar zsh git \
   fcitx5 fcitx5-hangul fcitx5-gtk fcitx5-qt fcitx5-configtool \
   qt6ct adw-gtk-theme adwaita-icon-theme adwaita-cursors breeze-icons glib2 gsettings-desktop-schemas \
   ttf-jetbrains-mono-nerd ttf-material-symbols-variable noto-fonts noto-fonts-cjk noto-fonts-emoji adwaita-fonts \

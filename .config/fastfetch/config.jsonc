@@ -1,0 +1,42 @@
+// Catppuccin Mocha: lavender is the only accent, values keep the terminal's text colour.
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "logo": {
+    "source": "arch",
+    "color": { "1": "#b4befe", "2": "#b4befe" },
+    "padding": { "top": 1, "left": 2, "right": 4 }
+  },
+  "display": {
+    "separator": "  ",
+    "key": { "width": 14 },
+    "color": { "keys": "#b4befe" },
+    "bar": {
+      "width": 12,
+      "char": { "elapsed": "━", "total": "─" },
+      "border": { "left": "", "right": "" },
+      "color": { "elapsed": "#b4befe", "total": "#585b70" }
+    }
+  },
+  "modules": [
+    "break",
+    { "type": "title", "color": { "user": "#b4befe", "at": "#9399b2", "host": "#b4befe" } },
+    "break",
+    { "type": "custom", "format": "{#38;2;147;153;178}── System ──────────────────────────────────{#}" },
+    { "type": "os", "key": "  OS", "format": "{name}" },
+    { "type": "kernel", "key": "  Kernel", "format": "{release}" },
+    { "type": "packages", "key": "  Packages" },
+    { "type": "uptime", "key": "  Uptime" },
+    "break",
+    { "type": "custom", "format": "{#38;2;147;153;178}── Desktop ─────────────────────────────────{#}" },
+    { "type": "wm", "key": "  WM", "format": "{pretty-name} {version}" },
+    { "type": "display", "key": "  Display", "format": "{width}x{height} @ {refresh-rate} Hz" },
+    { "type": "shell", "key": "  Shell", "format": "{pretty-name} {version}" },
+    { "type": "terminal", "key": "  Terminal", "format": "{pretty-name} {version}" },
+    "break",
+    { "type": "custom", "format": "{#38;2;147;153;178}── Hardware ────────────────────────────────{#}" },
+    { "type": "cpu", "key": "  CPU", "format": "{name}" },
+    { "type": "gpu", "key": "  GPU", "format": "{name}" },
+    { "type": "memory", "key": "  Memory", "percent": { "type": ["bar"] }, "format": "{percentage-bar}  {used} / {total}" },
+    { "type": "disk", "key": "  Disk", "folders": "/", "percent": { "type": ["bar"] }, "format": "{size-percentage-bar}  {size-used} / {size-total}" }
+  ]
+}
