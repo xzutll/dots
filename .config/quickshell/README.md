@@ -87,7 +87,7 @@ Type-1 모듈 (왼쪽부터):
 
 ## 7. 앱 런처
 
-Caelestia 스타일. 화면 아래 가운데에서 올라옴. Quickshell 이 꺼져 있으면 단축키가 `rofi -show drun` 을 대신 띄움.
+Caelestia 스타일. 화면 아래 가운데에서 올라옴. Quickshell 이 꺼져 있으면 단축키가 `hyprland-run` 을 대신 띄움.
 
 - 바로 타이핑하면 검색 (한글 상태로 쳐도 영문 자판으로 바꿔서 찾음)
 - 위/아래·Tab 이동, Enter 실행, Esc 닫기

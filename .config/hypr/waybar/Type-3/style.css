@@ -310,7 +310,7 @@ box:hover > #custom-power {
     font-size: 16px;
 }
 
-#custom-rofi {
+#custom-launcher {
     background-color: #24273a;
     color: #ffffff;
     font-size: 16px;
@@ -318,8 +318,8 @@ box:hover > #custom-power {
     padding-left: 8px;
 }
 
-#custom-rofi:hover,
-box:hover > #custom-rofi {
+#custom-launcher:hover,
+box:hover > #custom-launcher {
     background-color: #ffffff;
     color: #24273a;
 }

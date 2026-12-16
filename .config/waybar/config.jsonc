@@ -21,7 +21,7 @@
     "custom/arch": {
         "format": "󰣇",
         "tooltip-format": "Applications",
-        "on-click": "rofi -show drun"
+        "on-click": "qs ipc call launcher toggle || hyprland-run"
     },
     "custom/ram": {
         "exec": "~/.config/waybar/scripts/ram.sh",
@@ -99,6 +99,6 @@
     "custom/power": {
         "format": "󰐥",
         "tooltip-format": "Power menu",
-        "on-click": "sh ~/.config/rofi/Powermenu/Powermenu.sh"
+        "on-click": "~/.config/hypr/scripts/logout.sh"
     }
 }

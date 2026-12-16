@@ -5,7 +5,7 @@
     "height": 40, 
     "spacing": 6, 
     "modules-left": [
-        "custom/rofi",
+        "custom/launcher",
         "custom/separator",
         "hyprland/workspaces"
     ],
@@ -82,12 +82,12 @@
     "custom/power": {
         "format" : "⏻",
 		"tooltip": false,
-		"on-click": "sh $HOME/.config/rofi/Powermenu/Powermenu.sh"
+		"on-click": "~/.config/hypr/scripts/logout.sh"
     },
-    "custom/rofi": {
+    "custom/launcher": {
         "format": "󰣇",
         "tooltip": false,
-        "on-click": "rofi -show drun"
+        "on-click": "qs ipc call launcher toggle || hyprland-run"
     },
     "custom/separator": {
         "format": "|",

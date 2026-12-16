@@ -47,14 +47,14 @@ PanelWindow {
         paddingRight: 8
     }
 
-    // ───────── modules-left: custom/rofi, custom/separator, hyprland/workspaces ─────────
+    // ───────── modules-left: custom/launcher, custom/separator, hyprland/workspaces ─────────
     Row {
         id: left
         height: parent.height
         spacing: 6
 
         Mod {
-            tip: tip   // "custom/rofi" -> launcher (Launcher.qml)
+            tip: tip   // "custom/launcher" -> launcher (Launcher.qml)
             text: "\u{F08C7}"
             fontSize: 14
             color: Style.blue

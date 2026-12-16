@@ -9,7 +9,7 @@
     "modules-left": [
         "hyprland/mode",
         "custom/media",
-	"custom/rofi",
+	"custom/launcher",
 	"hyprland/workspaces"
     ],
     "modules-center": [
@@ -128,11 +128,11 @@
     },
     "custom/power": {
         "format": "󰐥",
-	"on-click": "sh ~/.config/rofi/Powermenu/Powermenu.sh"
+	"on-click": "~/.config/hypr/scripts/logout.sh"
     },
-    "custom/rofi": {
+    "custom/launcher": {
 	"format": "󰣇 ",
-	"on-click": "rofi -show drun",
+	"on-click": "qs ipc call launcher toggle || hyprland-run",
 	"tooltip": false
     }
 }

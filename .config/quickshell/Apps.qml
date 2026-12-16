@@ -124,22 +124,6 @@ Singleton {
             } catch (err) { console.warn("launcher.json:", err) }
             root.loaded = true
         }
-        onLoadFailed: rofiHistory.path = root.home + "/.cache/rofi3.druncache"
-    }
-    // first start only: take over rofi's launch counts ("96 firefox.desktop")
-    FileView {
-        id: rofiHistory
-        printErrors: false
-        onLoaded: {
-            const u = {}
-            for (const line of text().split("\n")) {
-                const m = line.match(/^(\d+) (.+)\.desktop$/)
-                if (m) u[m[2]] = Number(m[1])
-            }
-            root.usage = u
-            root.loaded = true
-            save.restart()
-        }
         onLoadFailed: root.loaded = true
     }
 }

@@ -125,7 +125,7 @@ button:hover {
     margin: 4px 4px 4px 0px;
 } 
 
-#custom-rofi {
+#custom-launcher {
     border-radius: 3px;
     background-color: @mod-bg;
     font-size: 14px;
