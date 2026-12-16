@@ -1,11 +1,10 @@
 import QtQuick
-import QtQuick.Shapes
 import Quickshell
 import Quickshell.Wayland
 
 // App launcher in the style of Caelestia (github.com/caelestia-dots/shell, modules/launcher):
-// grows out of the bottom edge in the middle of the screen, joined to it by inverted corners.
-// With the Type-1 bar that edge is the top of the bar, which has the same colour.
+// slides up from the bottom edge in the middle of the screen and floats a little above it
+// (with the Type-1 bar, above the bar).
 // Sizes and animation curves follow Caelestia's tokens; colours are MenuTheme's (Catppuccin Mocha).
 //   qs ipc call launcher toggle        SUPER+R, or the bars' Arch button
 PanelWindow {
@@ -15,6 +14,7 @@ PanelWindow {
     property real offset: open ? 0 : 1           // 0 = shown, 1 = below the edge; overshoots a little
 
     readonly property int padding: 16
+    readonly property int gap: 16                // between the panel and the edge
     readonly property int maxShown: 7
 
     readonly property string query: (input.text + input.preeditText).trim()
@@ -69,49 +69,22 @@ PanelWindow {
         height: parent.height - (Config.barVisible && Config.barType === "Type-1" ? 40 : 0)
         clip: true
 
-        Shape {
-            id: shape
-            readonly property real l: panel.x
-            readonly property real r: panel.x + panel.width
-            readonly property real t: Math.min(panel.y, b)
-            readonly property real b: stage.height
-            readonly property real corner: Math.min(28, (b - t) / 2)
-            readonly property real flare: Math.min(25, (b - t) / 2)
-
-            anchors.fill: parent
-            opacity: panel.opacity
-            preferredRendererType: Shape.CurveRenderer
-
-            ShapePath {
-                strokeWidth: -1
-                fillColor: MenuTheme.bgAlpha
-                startX: shape.l - shape.flare; startY: shape.b
-                PathArc { x: shape.l; y: shape.b - shape.flare; radiusX: shape.flare; radiusY: shape.flare; direction: PathArc.Counterclockwise }
-                PathLine { x: shape.l; y: shape.t + shape.corner }
-                PathArc { x: shape.l + shape.corner; y: shape.t; radiusX: shape.corner; radiusY: shape.corner }
-                PathLine { x: shape.r - shape.corner; y: shape.t }
-                PathArc { x: shape.r; y: shape.t + shape.corner; radiusX: shape.corner; radiusY: shape.corner }
-                PathLine { x: shape.r; y: shape.b - shape.flare }
-                PathArc { x: shape.r + shape.flare; y: shape.b; radiusX: shape.flare; radiusY: shape.flare; direction: PathArc.Counterclockwise }
-                PathLine { x: shape.l - shape.flare; y: shape.b }
-            }
-        }
-
         Item {
             id: panel
             width: Math.min(600 + win.padding * 2, stage.width - 60)
             height: win.padding + listBox.height + win.padding + searchBar.height + 8
             x: Math.round((stage.width - width) / 2)
-            y: stage.height - height + (height + 5) * win.offset
+            y: stage.height - win.gap - height + (height + win.gap + 5) * win.offset
             opacity: Math.max(0, Math.min(1, 1 - win.offset))
 
+            Rectangle { anchors.fill: parent; radius: 28; color: MenuTheme.bgAlpha }
             MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons }   // clicks inside don't close it
 
             Item {
                 id: listBox
                 readonly property int shown: Math.min(win.maxShown, win.results.length)
                 anchors { left: parent.left; right: parent.right; top: parent.top; margins: win.padding }
-                height: Math.min(shown > 0 ? shown * 65 - 8 : 90, stage.height - searchBar.height - win.padding * 4)
+                height: Math.min(shown > 0 ? shown * 65 - 8 : 90, stage.height - searchBar.height - win.padding * 4 - win.gap)
                 clip: true
                 Behavior on height { enabled: win.open; SpatialAnim {} }
 
