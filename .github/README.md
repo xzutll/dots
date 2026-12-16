@@ -46,30 +46,31 @@ A Catppuccin Mocha desktop for Arch Linux, built on Hyprland and Quickshell
 
 ## Installation
 
-> [!WARNING]
-> Back up your own `~/.config` first. The copy step overwrites files with the same name.
-
-**1. Install the packages**
+On Arch Linux, as your normal user:
 
 ```bash
-sudo pacman -S --needed \
-  hyprland hyprlock hyprpolkitagent xdg-desktop-portal-hyprland xdg-desktop-portal-gtk sddm polkit \
-  quickshell qt6-declarative qt6-svg qt6-wayland awww libnotify \
-  networkmanager iproute2 pipewire pipewire-pulse wireplumber pavucontrol playerctl brightnessctl wlsunset \
-  grim slurp swappy wl-clipboard \
-  kitty btop dolphin zsh git \
-  fcitx5 fcitx5-hangul fcitx5-gtk fcitx5-qt fcitx5-configtool \
-  qt6ct adw-gtk-theme adwaita-icon-theme adwaita-cursors breeze-icons glib2 gsettings-desktop-schemas \
-  ttf-jetbrains-mono-nerd ttf-material-symbols-variable noto-fonts noto-fonts-cjk noto-fonts-emoji adwaita-fonts \
-  fontconfig procps-ng
+git clone https://github.com/xzutll/dots.git
+cd dots
+./install.sh
 ```
 
-```bash
-paru -S --needed otf-apple-sf-pro
-```
+Then reboot and choose Hyprland on the login screen.
+
+The script:
+
+- updates the system and installs the missing packages
+- copies the config files into your home folder. Files that would be overwritten are moved to `~/.dots-backup` first
+- installs Oh My Zsh and sets zsh as the login shell
+- enables NetworkManager and the login screen (SDDM), unless you already use something else for them
+
+Monitors and NVIDIA settings are detected when Hyprland starts, so nothing needs to be edited.
+
+To update later, run `git pull && ./install.sh --config-only`. Your own changes to these files are moved to the backup folder too.
 
 <details>
 <summary>NVIDIA graphics</summary>
+
+The script does not install a graphics driver. For Turing (GTX 16 / RTX 20) or newer cards with the standard `linux` kernel:
 
 ```bash
 sudo pacman -S --needed nvidia-open nvidia-utils libva-nvidia-driver
@@ -79,35 +80,15 @@ Kernel parameters: `nvidia_drm.modeset=1 nvidia_drm.fbdev=1`
 
 </details>
 
-> [!NOTE]
-> Without an NVIDIA card, remove `LIBVA_DRIVER_NAME` and `__GLX_VENDOR_LIBRARY_NAME` from `~/.config/hypr/modules/env.lua`.
+<details>
+<summary>Optional changes</summary>
 
-**2. Install Oh My Zsh**
+- **Monitors:** each one runs at its highest resolution and refresh rate. To set one yourself, see `~/.config/hypr/modules/monitors.lua`
+- **Wallpapers:** put your images in `~/.config/hypr/Wallpaper` and pick one in the settings window
+- **Profile picture:** save it as `~/.face`
+- **Lock screen font:** `otf-apple-sf-pro` from the AUR. The script installs it if you have `paru` or `yay`
 
-```bash
-git clone https://github.com/ohmyzsh/ohmyzsh.git ~/.oh-my-zsh
-```
-
-**3. Copy the config files**
-
-```bash
-git clone https://github.com/xzutll/Dots.git
-cd Dots
-cp -r .config/. ~/.config/
-cp .zshrc .zprofile ~/
-```
-
-**4. Adjust it to your machine**
-
-- **Monitor:** it is set to `DP-1` at 1920x1080, 165 Hz. Change it in `~/.config/hypr/modules/monitors.lua` and `~/.config/hypr/hyprlock.conf`
-- **Wallpapers:** none are included. Put your images in `~/.config/hypr/Wallpaper`; `1.jpg` is the default
-- **Locales:** enable `en_US.UTF-8` (date on the lock screen) and `ko_KR.UTF-8`
-
-**5. Enable the services, then reboot and choose Hyprland at login**
-
-```bash
-sudo systemctl enable NetworkManager sddm
-```
+</details>
 
 ## Keybindings
 
@@ -165,7 +146,8 @@ All of them are in `~/.config/hypr/modules/keybinds.lua`.
 │   │   ├── keybinds.lua    # keybindings
 │   │   ├── programs.lua    # terminal, file manager, launcher
 │   │   └── windowrules.lua # window rules
-│   └── Wallpaper           # your wallpapers (not included)
+│   ├── scripts             # log out, wallpaper at login
+│   └── Wallpaper           # wallpapers
 ├── quickshell              # bar, dashboard, launcher, notifications
 ├── kitty
 ├── fcitx5
@@ -186,7 +168,7 @@ qs ipc call settings wallpaper <full-path>  # change the wallpaper
 
 ## Dependencies
 
-What each package is for:
+What each package is for (`install.sh` installs them, except the NVIDIA and optional ones):
 
 <details>
 <summary><b>Session</b></summary>
@@ -296,8 +278,6 @@ What each package is for:
 | `nvidia-open`, `nvidia-utils` | Driver. Kernel parameters: `nvidia_drm.modeset=1 nvidia_drm.fbdev=1` |
 | `libva-nvidia-driver` | Hardware video acceleration |
 
-Without an NVIDIA card, skip these packages and remove `LIBVA_DRIVER_NAME` and `__GLX_VENDOR_LIBRARY_NAME` from `~/.config/hypr/modules/env.lua`.
-
 </details>
 
 ### Optional
@@ -305,24 +285,7 @@ Without an NVIDIA card, skip these packages and remove `LIBVA_DRIVER_NAME` and `
 | Package | When you need it |
 |---|---|
 | `bluez`, `bluez-utils` | Bluetooth toggle on the dashboard, if you have a Bluetooth adapter. Then run `sudo systemctl enable --now bluetooth` |
-| `cuda` | Only if you use CUDA; `.zshrc` sets its path |
-
-### Check for missing packages
-
-No output means everything is installed. Leave out the last line's NVIDIA packages if you don't need them.
-
-```bash
-pacman -T hyprland hyprlock hyprpolkitagent xdg-desktop-portal-hyprland xdg-desktop-portal-gtk sddm polkit \
-  quickshell qt6-declarative qt6-svg qt6-wayland awww libnotify \
-  networkmanager iproute2 pipewire pipewire-pulse wireplumber pavucontrol playerctl brightnessctl wlsunset \
-  grim slurp swappy wl-clipboard kitty btop dolphin zsh git \
-  fcitx5 fcitx5-hangul fcitx5-gtk fcitx5-qt fcitx5-configtool \
-  qt6ct adw-gtk-theme adwaita-icon-theme adwaita-cursors breeze-icons glib2 gsettings-desktop-schemas \
-  ttf-jetbrains-mono-nerd ttf-material-symbols-variable noto-fonts noto-fonts-cjk noto-fonts-emoji adwaita-fonts \
-  fontconfig procps-ng nvidia-open nvidia-utils libva-nvidia-driver otf-apple-sf-pro
-```
-
-If `ttf-material-symbols-variable` is listed but you installed the font by hand, that is fine.
+| `cuda` | Only if you use CUDA; `.zshrc` sets its path when it is installed |
 
 ## Credits
 

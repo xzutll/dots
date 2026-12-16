@@ -4,13 +4,18 @@ ZSH_THEME="robbyrussell"
 plugins=(git)
 
 # CUDA
-export CUDAToolkit_ROOT=/opt/cuda
-export PATH=/opt/cuda/bin:$PATH
+if [ -d /opt/cuda ]; then
+  export CUDAToolkit_ROOT=/opt/cuda
+  export PATH=/opt/cuda/bin:$PATH
+fi
 
-source $ZSH/oh-my-zsh.sh
+if [ -f "$ZSH/oh-my-zsh.sh" ]; then
+  source "$ZSH/oh-my-zsh.sh"
+fi
 
 export PATH="$HOME/.local/bin:$PATH"
 
-# Added by LM Studio CLI (lms)
-export PATH="$PATH:/home/Zynkx/.lmstudio/bin"
-# End of LM Studio CLI section
+# LM Studio CLI (lms)
+if [ -d "$HOME/.lmstudio/bin" ]; then
+  export PATH="$PATH:$HOME/.lmstudio/bin"
+fi

@@ -9,7 +9,6 @@ hl.on("hyprland.start", function()
   -- dunst is D-Bus activated; stop it so Quickshell can own the notification name.
   -- MALLOC_CONF: jemalloc settings (no huge pages, freed memory returned quickly); without them qs uses ~100 MB more.
   hl.exec_cmd("systemctl --user stop dunst.service; pkill -x dunst; MALLOC_CONF=thp:never,narenas:2,dirty_decay_ms:1000,muzzy_decay_ms:0,background_thread:true qs")
-  -- wallpaper: the one picked in the dashboard (~/.local/state/quickshell/wallpaper), else 1.jpg
-  hl.exec_cmd(
-    "awww-daemon & sleep 1; w=$(cat ~/.local/state/quickshell/wallpaper 2>/dev/null); [ -f \"$w\" ] || w=~/.config/hypr/Wallpaper/1.jpg; ln -sfn \"$w\" ~/.local/state/quickshell/wallpaper-current; awww img \"$w\" --transition-type grow --transition-pos center --transition-duration 2 --transition-fps 165")
+  -- wallpaper: the one picked in the settings window, else 1.jpg, else the first image in the folder
+  hl.exec_cmd("~/.config/hypr/scripts/wallpaper.sh")
 end)
