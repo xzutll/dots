@@ -9,7 +9,7 @@ import qs as Shell
 // Changed from the waybar original: no sway/window title; the clock sits in the centre and shows
 // the time with the English date + weekday (the dashboard opens from the right-end button);
 // a notification module was added;
-// modules-right reordered to tray, keyboard (from Type-2), cpu, memory, network, pulseaudio, notification, dashboard
+// modules-right reordered to tray, keyboard (from Type-2), cpu, memory, network, pulseaudio, notification, settings, dashboard
 // (the power button became a dashboard button; power actions are in the dashboard).
 PanelWindow {
     id: bar
@@ -124,14 +124,14 @@ PanelWindow {
         tip: tip   // "clock"
         x: Math.max(left.width + 6, Math.min(Math.floor((bar.width - width) / 2), right.x - 6 - width))
         width: implicitWidth
-        text: WbCalendar.format(clock.date, "HH:mm  ddd, MMM d")
+        text: WbCalendar.format(clock.date, (Shell.Config.clock24 ? "HH:mm" : "h:mm AP") + "  ddd, MMM d")
         color: Style.lavender
         // "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
         tooltip: [[{ text: WbCalendar.format(clock.date, "yyyy MMMM"), size: Style.fontSize * 1.2 }]]
             .concat(WbCalendar.lines(clock.date, Style.fontSize / 1.2, "monospace", false))
     }
 
-    // ───────── modules-right: tray, keyboard, cpu, memory, network, pulseaudio, notification, dashboard ─────────
+    // ───────── modules-right: tray, keyboard, cpu, memory, network, pulseaudio, notification, settings, dashboard ─────────
     Row {
         id: right
         anchors.right: parent.right
@@ -140,7 +140,7 @@ PanelWindow {
 
         Mod {
             tip: tip   // "tray": spacing 10
-            visible: tray.count > 0
+            visible: tray.count > 0 && Shell.Config.shows("tray")
             // the icons are drawn 1px inside their 16px square: 9px visual gaps like the text modules
             paddingLeft: 7
             // fcitx is left out: the keyboard module below shows the input language (as in Type-2)
@@ -150,6 +150,7 @@ PanelWindow {
 
         Mod {
             tip: tip   // keyboard language: Type-2's "custom/keyboard" (WbKeyboard, fcitx5-remote)
+            visible: Shell.Config.shows("keyboard")
             text: WbKeyboard.alt === "ko" ? "\u{F05CA}" : "\u{F030C}"
             color: Style.lavender
             // the glyph's ink runs 3-4px past its advance: 9px visual gaps like the text modules
@@ -162,6 +163,7 @@ PanelWindow {
 
         Mod {
             tip: tip   // "cpu"
+            visible: Shell.Config.shows("cpu")
             text: WbCpu.usage + "% CPU"
             color: Style.green
             pointer: true
@@ -170,6 +172,7 @@ PanelWindow {
 
         Mod {
             tip: tip   // "memory"
+            visible: Shell.Config.shows("memory")
             text: WbMemory.percentage + "% RAM"
             color: Style.blue
             tooltip: WbMemory.used.toFixed(1) + "GiB used"
@@ -179,6 +182,7 @@ PanelWindow {
 
         Mod {
             tip: tip   // "network"
+            visible: Shell.Config.shows("network")
             property bool alt: false
             text: alt ? WbNetwork.ifname + ": " + WbNetwork.ipaddr + "/" + WbNetwork.cidr
                 : WbNetwork.state === "wifi" ? WbNetwork.essid + " (" + WbNetwork.signalStrength + "%) \u{F1EB}"
@@ -194,6 +198,7 @@ PanelWindow {
 
         Mod {
             tip: tip   // "pulseaudio"
+            visible: Shell.Config.shows("volume")
             readonly property string src: WbPulse.sourceMuted ? "\u{F131}" : WbPulse.sourceVolume + "% \u{F130}"
             readonly property string icon: WbPulse.icon({ headphone: "\u{F025}", "default": ["\u{F026}", "\u{F027}", "\u{F028}"] })
             text: WbPulse.bluetooth
@@ -208,6 +213,7 @@ PanelWindow {
 
         Mod {
             tip: tip   // notifications (Quickshell's server): left click dashboard, right click do-not-disturb
+            visible: Shell.Config.shows("notifications")
             text: Shell.Notifs.dnd ? "\u{F009B}"
                 : Shell.Notifs.count > 0 ? "\u{F009A} " + Shell.Notifs.count : "\u{F009A}"
             color: Style.peach
@@ -217,6 +223,16 @@ PanelWindow {
                 if (b === Qt.LeftButton) Shell.ShellState.toggleDashboard()
                 else if (b === Qt.RightButton) Shell.Notifs.dnd = !Shell.Notifs.dnd
             }
+        }
+
+        Mod {
+            tip: tip   // settings window
+            text: "\u{F0493}"
+            color: Style.lavender
+            paddingLeft: 8; paddingRight: 11
+            tooltip: "Settings"
+            pointer: true
+            onPressed: b => { if (b === Qt.LeftButton) Shell.ShellState.toggleSettings() }
         }
 
         Mod {

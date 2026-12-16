@@ -113,84 +113,15 @@ PanelWindow {
 
             MouseArea { anchors.fill: parent }   // clicks inside the card don't close it
 
-            // Menu strip on top (layout from ~/Pictures/wejfiowejfscs.png):
-            //   Dashboard | Bar & Wallpaper |      ── full-width line ──      then the chosen page
             ColumnLayout {
                 id: main
                 anchors { left: parent.left; right: parent.right; top: parent.top }
                 spacing: 0
 
-                Item {
-                    Layout.fillWidth: true
-                    implicitHeight: 40
-
-                    Row {
-                        anchors { left: parent.left; leftMargin: 8; verticalCenter: parent.verticalCenter }
-                        spacing: 4
-
-                        Repeater {
-                            model: [{ id: "home", label: "Dashboard", icon: "space_dashboard" },
-                                    { id: "settings", label: "Bar & Wallpaper", icon: "wallpaper" }]
-                            delegate: Row {
-                                id: menuItem
-                                required property var modelData
-                                required property int index
-                                spacing: 4
-                                anchors.verticalCenter: parent.verticalCenter
-
-                                Rectangle {
-                                    id: menuBtn
-                                    readonly property bool active: ShellState.dashboardPage === menuItem.modelData.id
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    width: menuRow.implicitWidth + 20
-                                    height: 28
-                                    radius: MenuTheme.radius
-                                    color: active ? MenuTheme.surface : menuArea.containsMouse ? Qt.alpha(MenuTheme.surface, 0.5) : "transparent"
-                                    Behavior on color { ColorAnimation { duration: MenuTheme.animFast } }
-
-                                    Row {
-                                        id: menuRow
-                                        anchors.centerIn: parent
-                                        spacing: 6
-                                        Icon {
-                                            anchors.verticalCenter: parent.verticalCenter
-                                            text: menuItem.modelData.icon
-                                            size: 16
-                                            fill: menuBtn.active ? 1 : 0
-                                            color: menuBtn.active ? MenuTheme.accent : MenuTheme.subtext
-                                        }
-                                        StyledText {
-                                            anchors.verticalCenter: parent.verticalCenter
-                                            text: menuItem.modelData.label
-                                            font.pixelSize: 13
-                                            font.bold: true
-                                            color: menuBtn.active ? MenuTheme.text : MenuTheme.subtext
-                                        }
-                                    }
-
-                                    MouseArea {
-                                        id: menuArea
-                                        anchors.fill: parent
-                                        hoverEnabled: true
-                                        cursorShape: Qt.PointingHandCursor
-                                        onClicked: ShellState.dashboardPage = menuItem.modelData.id
-                                    }
-                                }
-
-                                // divider after every menu button
-                                Rectangle { anchors.verticalCenter: parent.verticalCenter; width: 1; height: 18; color: MenuTheme.surface2 }
-                            }
-                        }
-                    }
-                }
-
-                Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: MenuTheme.surface }
-
                 RowLayout {
                     id: content
                     Layout.fillWidth: true
                     Layout.margins: 14
-                    visible: ShellState.dashboardPage === "home"
                     spacing: 10
 
                     // ════════════ left column ════════════
@@ -250,6 +181,7 @@ PanelWindow {
 
                                 Row {
                                     spacing: 4
+                                    PowerButton { icon: "settings"; needConfirm: false; onActivated: ShellState.settingsOpen = true }
                                     PowerButton { icon: "lock"; needConfirm: false; command: Compositor.lockCommand }
                                     PowerButton { icon: "logout"; command: Compositor.logoutCommand }
                                     PowerButton { icon: "restart_alt"; command: ["systemctl", "reboot"] }
@@ -550,13 +482,6 @@ PanelWindow {
                             }
                         }
                     }
-                }
-
-                // "Bar & Wallpaper" page
-                SettingsPage {
-                    Layout.fillWidth: true
-                    Layout.margins: 14
-                    visible: ShellState.dashboardPage === "settings"
                 }
             }
         }

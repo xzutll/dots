@@ -31,6 +31,7 @@ ShellRoot {
     Dashboard {}
     NotifPopups {}
     Launcher {}
+    LazyLoader { active: ShellState.settingsLoaded; SettingsWindow {} }
 
     // qs ipc call bar set Type-2 / qs ipc call bar toggle / qs ipc call bar get
     IpcHandler {
@@ -57,13 +58,13 @@ ShellRoot {
         function search(text: string): void { ShellState.launcherSearch(text) }
     }
 
-    // qs ipc call settings toggle  (the dashboard's "Bar & Wallpaper" page)
+    // qs ipc call settings toggle  (SettingsWindow.qml, the gear on the bar and the dashboard)
     IpcHandler {
         target: "settings"
-        function toggle(): void { if (ShellState.dashboardOpen && ShellState.dashboardPage === "settings") ShellState.dashboardOpen = false; else ShellState.openSettings() }
-        function open(): void { ShellState.openSettings() }
-        function close(): void { ShellState.dashboardOpen = false }
-        function wallpaper(path: string): void { ShellState.wallpaperRequested(path) }
+        function toggle(): void { ShellState.toggleSettings() }
+        function open(): void { ShellState.settingsOpen = true }
+        function close(): void { ShellState.settingsOpen = false }
+        function wallpaper(path: string): void { Wallpapers.set(path) }
     }
 
     IpcHandler {

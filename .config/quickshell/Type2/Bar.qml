@@ -154,7 +154,7 @@ PanelWindow {
         height: parent.height
         Mod {   // "tray": icon-size 14, spacing 6, ignore fcitx
             tip: tip
-            visible: tray.count > 0
+            visible: tray.count > 0 && Shell.Config.shows("tray")
             WbTray {
                 id: tray
                 bar: bar
@@ -167,6 +167,7 @@ PanelWindow {
             }
         }
         IconMod {   // "custom/keyboard" (scripts/keyboard.sh, interval 1)
+            visible: Shell.Config.shows("keyboard")
             tip: tip
             text: WbKeyboard.alt === "ko" ? "\u{F05CA}" : "\u{F030C}"
             tooltip: WbKeyboard.tooltip
@@ -175,6 +176,7 @@ PanelWindow {
         }
 
         IconMod {   // "custom/notification" (dunst paused -> do not disturb)
+            visible: Shell.Config.shows("notifications")
             tip: tip
             text: Shell.Notifs.dnd ? "\u{F009B}" : "\u{F009A}"
             tooltip: Shell.Notifs.dnd ? "Notifications paused" : "Notifications on · " + Shell.Notifs.count + " in history"
@@ -186,6 +188,7 @@ PanelWindow {
         }
 
         IconMod {   // "pulseaudio"
+            visible: Shell.Config.shows("volume")
             tip: tip
             text: WbPulse.muted ? "\u{F075F}"
                 : WbPulse.bluetooth ? "\u{F00B0}"
@@ -202,7 +205,7 @@ PanelWindow {
         Mod {   // "clock": #clock { 13px bold; padding 0 9px }
             tip: tip
             property bool alt: false
-            text: WbCalendar.format(clock.date, alt ? "ddd dd MMM  HH:mm" : "HH:mm")
+            text: WbCalendar.format(clock.date, (alt ? "ddd dd MMM  " : "") + (Shell.Config.clock24 ? "HH:mm" : "h:mm AP"))
             bold: true
             paddingLeft: 9
             paddingRight: 9
@@ -210,6 +213,14 @@ PanelWindow {
             tooltip: WbCalendar.lines(clock.date, Style.fontSize / 1.2, "monospace", true)
             pointer: true
             onPressed: b => { if (b === Qt.LeftButton) alt = !alt }
+        }
+
+        IconMod {   // settings window
+            tip: tip
+            text: "\u{F0493}"
+            tooltip: "Settings"
+            pointer: true
+            onPressed: b => { if (b === Qt.LeftButton) Shell.ShellState.toggleSettings() }
         }
 
         IconMod {   // dashboard (was "custom/power"; same slot and style)
