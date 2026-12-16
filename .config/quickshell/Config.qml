@@ -3,8 +3,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// The bar's settings, changed on the Settings window's "Bar" page. Which bar to show — the same choice as WAYBAR_DIR in ~/.config/hypr/waybar/launch.sh.
-//   "Type-1" | "Type-2"  ports of ~/.config/hypr/waybar/Type-N (folders Type1, Type2 here)
+// The bar's settings, changed on the Settings window's "Bar" page. Which bar to show:
+//   "Type-1" | "Type-2"  (folders Type1, Type2)
 // Also: qs ipc call bar set Type-2
 // Everything is saved to ~/.local/state/quickshell/settings.json and kept across restarts;
 // "Type-1" is used until something is saved.

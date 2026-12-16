@@ -7,7 +7,6 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("fcitx5")
   -- Bar + dashboard + notifications: Quickshell (~/.config/quickshell).
   -- dunst is D-Bus activated; stop it so Quickshell can own the notification name.
-  -- Old bar (to go back): hl.exec_cmd("sh ~/.config/hypr/waybar/launch.sh")
   -- MALLOC_CONF: jemalloc settings (no huge pages, freed memory returned quickly); without them qs uses ~100 MB more.
   hl.exec_cmd("systemctl --user stop dunst.service; pkill -x dunst; MALLOC_CONF=thp:never,narenas:2,dirty_decay_ms:1000,muzzy_decay_ms:0,background_thread:true qs")
   -- wallpaper: the one picked in the dashboard (~/.local/state/quickshell/wallpaper), else 1.jpg

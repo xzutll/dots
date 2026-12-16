@@ -4,7 +4,7 @@ import Quickshell.Wayland
 import qs as Shell
 import qs.waybar
 
-// Port of ~/.config/hypr/waybar/Type-2 (config.jsonc + style.css + scripts/).
+// Port of an old waybar config (Type-2).
 // hyprland/workspaces -> Compositor.qml, dunst -> Quickshell's notification server,
 // custom/power -> a dashboard button (power actions are in the dashboard).
 PanelWindow {

@@ -2,7 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 
-// ~/.config/hypr/waybar/Type-1/style.css
+// Colours of the Type-1 bar (Catppuccin Mocha)
 Singleton {
     readonly property color barBg: "#1e1e2e"       // @bar-bg
     readonly property color modBg: "#313244"       // @mod-bg

@@ -4,7 +4,7 @@ import Quickshell.Wayland
 import qs.waybar
 import qs as Shell
 
-// Based on ~/.config/hypr/waybar/Type-1 (config.jsonc + style.css).
+// Based on an old waybar config (Type-1).
 // hyprland/workspaces -> Compositor.qml.
 // Changed from the waybar original: no window title; the clock sits in the centre and shows
 // the time with the English date + weekday (the dashboard opens from the right-end button);
