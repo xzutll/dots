@@ -3,13 +3,11 @@ import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 
-// Everything that talks to Hyprland: workspaces, focused monitor, lock, log out.
 Singleton {
     id: root
     readonly property string home: Quickshell.env("HOME")
 
     readonly property var lockCommand: ["hyprlock", "-c", home + "/.config/hypr/hyprlock.conf"]
-    // the same dispatcher as SUPER+M (~/.config/hypr/scripts/logout.sh)
     readonly property var logoutCommand: ["hyprctl", "dispatch", "hl.dsp.exit()"]
 
     readonly property string focusedMonitorName: Hyprland.focusedMonitor ? Hyprland.focusedMonitor.name : ""
@@ -22,14 +20,13 @@ Singleton {
         const list = []
         for (let i = 0; i < ws.length; i++) {
             const w = ws[i]
-            if (w.name.startsWith("special")) continue   // "special:magic"
+            if (w.name.startsWith("special")) continue
             if (monName && w.monitor && w.monitor.name !== monName) continue
             list.push({ name: w.name, num: w.id })
         }
         return list
     }
 
-    // The workspace object; it has .active, .urgent and .activate()
     function findWorkspace(name) {
         return Hyprland.workspaces.values.find(w => w.name === name) || null
     }

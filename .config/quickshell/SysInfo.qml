@@ -3,7 +3,6 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// waybar의 cpu / memory / temperature / custom(gpu) 모듈 대체
 Singleton {
     id: root
     property real cpu: 0          // 0..1
@@ -42,7 +41,7 @@ Singleton {
         if (root.gpuAvailable || root.gpuTries < 2) { root.gpuTries++; gpuProc.running = true }
     }
 
-    // 대시보드에서만 쓰는 값이라 열려 있는 동안만 조회 (nvidia-smi 포함)
+    // only polled while the dashboard is open
     Timer {
         interval: 2000
         running: ShellState.dashboardOpen
@@ -50,7 +49,7 @@ Singleton {
         triggeredOnStart: true
         onTriggered: root.sample()
         onRunningChanged: if (running) {
-            // 닫혀 있던 동안의 평균이 나오지 않게 CPU·네트워크 기준점을 새로 잡음
+            // reset the baselines, or the first values would average the time it was closed
             root._lastCpu = null
             root._lastNet = null
             secondSample.restart()
@@ -124,14 +123,13 @@ Singleton {
         onLoaded: root.hostname = text().trim()
     }
 
-    // k10temp(Ryzen) / coretemp(Intel) 자동 탐색
     Process {
         id: tempProc
         command: ["sh", "-c", "for h in /sys/class/hwmon/hwmon*; do case $(cat $h/name) in k10temp|coretemp|zenpower) cat $h/temp1_input; exit;; esac; done"]
         stdout: StdioCollector { onStreamFinished: { const v = parseInt(text); if (!isNaN(v)) root.cpuTemp = v / 1000 } }
     }
 
-    // NVIDIA (RTX) — nvidia-smi 없으면 2번 시도 후 자동으로 끔
+    // gives up after 2 tries without nvidia-smi
     Process {
         id: gpuProc
         command: ["nvidia-smi", "--query-gpu=utilization.gpu,temperature.gpu,memory.used,memory.total", "--format=csv,noheader,nounits"]

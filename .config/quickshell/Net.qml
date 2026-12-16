@@ -3,7 +3,6 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// waybar의 network 모듈 대체 (nmcli 폴링)
 Singleton {
     id: root
     property string type: ""      // "ethernet" | "wifi" | ""

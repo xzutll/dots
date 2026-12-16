@@ -1,7 +1,5 @@
 import QtQuick
 
-// One line of a tooltip: segments that may differ in size/font (Pango <big>, <tt><small>),
-// laid out on a common baseline like a Pango line.
 Item {
     id: root
     property var segments: []
@@ -38,7 +36,6 @@ Item {
                 implicitHeight: root.implicitHeight
 
                 WbText {
-                    // text-shadow: 0 1px black
                     visible: root.shadow
                     x: 0
                     y: root.lineAscent - txt.ascentPx + 1

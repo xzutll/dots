@@ -1,25 +1,20 @@
 import QtQuick
 import Quickshell
 
-// GTK 3 tooltip as waybar shows it: appears 500 ms after the pointer rests on a
-// widget (immediately when moving from one tooltip to the next), centred on the
-// pointer, 5 px below a top bar / 5 px above a bottom bar.
-//
 // A tooltip is either a string ("\n" separates lines) or a list of lines, each a
 // list of segments { text, size, family, bold, underline, color }.
 PopupWindow {
     id: tip
 
-    required property var bar            // the PanelWindow
-    property bool above: false           // bottom bar: show above the pointer
+    required property var bar
+    property bool above: false
     property int barScreenX: 0           // bar's left edge on the screen (its left margin)
 
-    // look (defaults: adw-gtk3-dark "tooltip" rules)
     property color background: Qt.rgba(0, 0, 0, 0.8)
     property color borderColor: Qt.rgba(1, 1, 1, 0.1)
     property real radius: 9
     property color textColor: "white"
-    property bool textShadow: true       // text-shadow: 0 1px black
+    property bool textShadow: true
     property real fontSize: 12
     property string fontFamily: "JetBrainsMono Nerd Font"
 

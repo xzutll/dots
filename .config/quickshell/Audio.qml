@@ -3,7 +3,6 @@ import QtQuick
 import Quickshell
 import Quickshell.Services.Pipewire
 
-// waybar의 pulseaudio 모듈 대체 (PipeWire 직접 연결)
 Singleton {
     id: root
     readonly property var sink: Pipewire.defaultAudioSink

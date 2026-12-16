@@ -1,9 +1,8 @@
 import QtQuick
 
-// One waybar module, sized like a GTK widget:
+// Sized like a GTK widget:
 //   margin -> background/border-box -> padding -> content (min-width) -> label centred.
 // CSS lengths are given already truncated to whole pixels, as GTK 3 does (5.87px -> 5).
-// Put child items inside to replace the text label (tray, workspace buttons...).
 Item {
     id: root
 
@@ -24,10 +23,8 @@ Item {
     property int paddingRight: 0
     property int minContentWidth: 0
 
-    // CSS :hover overrides (null = unchanged)
     property var hoverColor: null
     property var hoverBackground: null
-    // box-shadow: inset 0 -Npx <color>
     property int insetShadow: 0
     property color insetShadowColor: "white"
 
@@ -94,5 +91,4 @@ Item {
             y: Math.floor((box.height - implicitHeight) / 2)
         }
     }
-
 }

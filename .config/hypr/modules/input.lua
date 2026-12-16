@@ -1,4 +1,3 @@
--- INPUT
 hl.config({
   input = {
     kb_layout = "us",
@@ -16,7 +15,6 @@ hl.config({
   },
 })
 
--- GESTURES
 hl.gesture({
   fingers = 3,
   direction = "horizontal",

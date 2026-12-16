@@ -1,4 +1,3 @@
--- MONITORS
 hl.monitor({
   output = "DP-1",
   mode = "1920x1080@165",
@@ -7,10 +6,9 @@ hl.monitor({
   scale = 1,
 })
 
--- RENDERING / HDR / VRR
 hl.config({
   misc = {
-    vrr = 2, -- variable refresh rate: 0 off, 1 always, 2 fullscreen only
+    vrr = 2, -- 0 off, 1 always, 2 fullscreen only
   },
   render = {
     direct_scanout = 0,

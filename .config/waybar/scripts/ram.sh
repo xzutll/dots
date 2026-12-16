@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# RAM usage for waybar: "<icon> used/total GB TYPE"
 type=$(udevadm info -q property -p /sys/devices/virtual/dmi/id 2>/dev/null \
        | sed -n 's/^MEMORY_DEVICE_[0-9]*_TYPE=//p' | grep -vi unknown | head -n1)
 speed=$(udevadm info -q property -p /sys/devices/virtual/dmi/id 2>/dev/null \

@@ -4,8 +4,6 @@ import Quickshell
 import Quickshell.Widgets
 import Quickshell.Services.SystemTray
 
-// waybar "tray": passive items hidden, left click = Activate, middle = SecondaryActivate,
-// right click = menu, scroll = Scroll. Tooltip = the item's tooltip title (or title).
 Row {
     id: root
     property var bar

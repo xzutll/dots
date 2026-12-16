@@ -2,7 +2,6 @@ pragma Singleton
 import QtQuick
 import Quickshell
 
-// 색/폰트/크기는 전부 여기서 바꾸면 됨 (기본: Catppuccin Mocha)
 Singleton {
     readonly property color bg: "#11111b"
     readonly property color bgAlpha: "#E611111B"
@@ -11,8 +10,8 @@ Singleton {
     readonly property color overlay: "#45475a"
     readonly property color text: "#cdd6f4"
     readonly property color subtext: "#a6adc8"
-    readonly property color accent: "#cba6f7"   // mauve
-    readonly property color accent2: "#89b4fa"  // blue
+    readonly property color accent: "#cba6f7"
+    readonly property color accent2: "#89b4fa"
     readonly property color teal: "#94e2d5"
     readonly property color green: "#a6e3a1"
     readonly property color yellow: "#f9e2af"

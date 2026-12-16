@@ -4,15 +4,11 @@ import Quickshell.Wayland
 import qs as Shell
 import qs.waybar
 
-// Port of ~/.config/hypr/waybar/Type-2 (config.jsonc + style.css + scripts/).
-// hyprland/workspaces -> Compositor.qml, dunst -> Quickshell's notification server,
-// custom/power -> a dashboard button (power actions are in the dashboard).
 PanelWindow {
     id: bar
     required property var modelData
     screen: modelData
 
-    // "layer": "top", "position": "top", "height": 30, margin-top/left/right 6
     anchors { top: true; left: true; right: true }
     margins { top: 6; left: 6; right: 6 }
     implicitHeight: 30
@@ -24,7 +20,6 @@ PanelWindow {
 
     SystemClock { id: clock; precision: SystemClock.Minutes }
 
-    // window#waybar (waybar had 0.92; 0.9 = active_opacity in hypr/modules/appearance.lua)
     Rectangle {
         anchors.fill: parent
         color: Qt.alpha(Style.bg, 0.9)
@@ -33,7 +28,6 @@ PanelWindow {
         radius: 4
     }
 
-    // tooltip { background @bg_dark; border 1px @gutter; radius 4 }  tooltip label { @fg }
     WbTooltip {
         id: tip
         bar: bar
@@ -46,7 +40,6 @@ PanelWindow {
         fontFamily: Style.font
     }
 
-    // #custom-arch, #tray, #custom-keyboard, #custom-notification, #pulseaudio, #clock, #custom-power
     component Mod: WbModule {
         fontFamily: Style.font
         fontSize: Style.fontSize
@@ -57,18 +50,16 @@ PanelWindow {
         paddingLeft: 7
         paddingRight: 7
     }
-    // icon modules: font-size 15px; min-width 18px
     component IconMod: Mod {
         fontSize: Style.iconSize
         minContentWidth: 18
     }
 
-    // ───────── modules-left: custom/arch, tray ─────────
     Row {
         id: left
         height: parent.height
 
-        IconMod {   // "custom/arch"
+        IconMod {
             tip: tip
             text: "\u{F08C7}"
             marginLeft: 6
@@ -76,11 +67,8 @@ PanelWindow {
             pointer: true
             onPressed: b => { if (b === Qt.LeftButton) Shell.ShellState.launcherOpen = !Shell.ShellState.launcherOpen }
         }
-
     }
 
-    // ───────── modules-center: hyprland/workspaces ─────────
-    // #workspaces { margin 4px 0; padding 0 2px; background @bg_dark; radius 3px }
     Item {
         id: center
         x: Math.max(left.width, Math.min(Math.floor((bar.width - width) / 2), right.x - width))
@@ -99,7 +87,6 @@ PanelWindow {
                 x: 2
                 height: parent.height
                 Repeater {
-                    // "format": "{name}", "persistent-workspaces": { "*": 2 }, "sort-by-number": true
                     model: ScriptModel { values: WbWorkspaces.names(bar.screen, 2) }
                     delegate: Item {
                         id: btn
@@ -110,7 +97,6 @@ PanelWindow {
                         readonly property bool empty: WbWorkspaces.isEmpty(ws)
                         readonly property int pad: active ? 14 : 6
 
-                        // margin 2px 2px; padding 0 6px (active: 0 14px)
                         width: 2 + pad + label.implicitWidth + pad + 2
                         height: parent.height
 
@@ -130,8 +116,7 @@ PanelWindow {
                                 text: btn.modelData
                                 family: Style.font
                                 pixelSize: Style.fontSize
-                                bold: true          // adw-gtk3 button { font-weight: bold }
-                                // later rules win: .urgent, .empty, .active
+                                bold: true
                                 color: btn.urgent ? Style.bg : btn.empty ? Style.gutter : btn.active ? Style.bg : Style.comment
                             }
                         }
@@ -147,12 +132,11 @@ PanelWindow {
         }
     }
 
-    // ───────── modules-right: custom/keyboard, custom/notification, pulseaudio, clock, dashboard ─────────
     Row {
         id: right
         anchors.right: parent.right
         height: parent.height
-        Mod {   // "tray": icon-size 14, spacing 6, ignore fcitx
+        Mod {
             tip: tip
             visible: tray.count > 0 && Shell.Config.shows("tray")
             WbTray {
@@ -160,13 +144,13 @@ PanelWindow {
                 bar: bar
                 tip: tip
                 iconSize: 14
-                symbolicColor: Style.fgDark       // GTK paints symbolic icons in the label colour
+                symbolicColor: Style.fgDark
                 spacing: 10
                 ignoreList: ["fcitx", "Fcitx", "Input Method"]
-                attentionBackground: Style.red        // #tray > .needs-attention
+                attentionBackground: Style.red
             }
         }
-        IconMod {   // "custom/keyboard" (scripts/keyboard.sh, interval 1)
+        IconMod {
             visible: Shell.Config.shows("keyboard")
             tip: tip
             text: WbKeyboard.alt === "ko" ? "\u{F05CA}" : "\u{F030C}"
@@ -175,7 +159,7 @@ PanelWindow {
             onPressed: b => { if (b === Qt.LeftButton) WbKeyboard.toggle() }
         }
 
-        IconMod {   // "custom/notification" (dunst paused -> do not disturb)
+        IconMod {
             visible: Shell.Config.shows("notifications")
             tip: tip
             text: Shell.Notifs.dnd ? "\u{F009B}" : "\u{F009A}"
@@ -187,7 +171,7 @@ PanelWindow {
             }
         }
 
-        IconMod {   // "pulseaudio"
+        IconMod {
             visible: Shell.Config.shows("volume")
             tip: tip
             text: WbPulse.muted ? "\u{F075F}"
@@ -199,23 +183,22 @@ PanelWindow {
                 if (b === Qt.LeftButton) bar.run("pavucontrol")
                 else if (b === Qt.RightButton) bar.run("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")
             }
-            onScrolled: d => WbPulse.change(5 * d)        // scroll-step 5
+            onScrolled: d => WbPulse.change(5 * d)
         }
 
-        Mod {   // "clock": #clock { 13px bold; padding 0 9px }
+        Mod {
             tip: tip
             property bool alt: false
             text: WbCalendar.format(clock.date, (alt ? "ddd dd MMM  " : "") + (Shell.Config.clock24 ? "HH:mm" : "h:mm AP"))
             bold: true
             paddingLeft: 9
             paddingRight: 9
-            // "<tt><small>{calendar}</small></tt>", today "<b><u>{}</u></b>"
             tooltip: WbCalendar.lines(clock.date, Style.fontSize / 1.2, "monospace", true)
             pointer: true
             onPressed: b => { if (b === Qt.LeftButton) alt = !alt }
         }
 
-        IconMod {   // dashboard (was "custom/power"; same slot and style)
+        IconMod {
             tip: tip
             text: "\u{F056E}"
             marginRight: 6

@@ -1,14 +1,12 @@
 import QtQuick
 
-// Settings > Bar: which bar, clock format and the modules it shows. Applied at once, saved by Config.qml.
 Column {
     id: root
     spacing: 10
 
-    // a row of buttons of the same width, one of them chosen
     component Choice: Row {
         id: choice
-        property var options: []               // [{ value, label }]
+        property var options: []
         property var value
         signal picked(var value)
         width: parent.width
@@ -99,7 +97,7 @@ Column {
                         font.pixelSize: 12
                         color: row.on ? MenuTheme.text : MenuTheme.subtext
                     }
-                    Rectangle {          // switch
+                    Rectangle {
                         anchors { right: parent.right; verticalCenter: parent.verticalCenter }
                         width: 34; height: 18
                         radius: MenuTheme.radius

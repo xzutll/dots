@@ -3,11 +3,7 @@ import QtQuick.Shapes
 import Quickshell
 import Quickshell.Wayland
 
-// App launcher in the style of Caelestia (github.com/caelestia-dots/shell, modules/launcher):
-// grows out of the bottom edge in the middle of the screen, joined to it by inverted corners.
-// With the Type-1 bar that edge is the top of the bar, which has the same colour.
-// Sizes and animation curves follow Caelestia's tokens; colours are MenuTheme's (Catppuccin Mocha).
-//   qs ipc call launcher toggle        SUPER+R, or the bars' Arch button
+// Sizes and animation curves follow Caelestia (github.com/caelestia-dots/shell)
 PanelWindow {
     id: win
     property var targetScreen: Quickshell.screens[0]
@@ -38,7 +34,6 @@ PanelWindow {
     WlrLayershell.namespace: "quickshell-launcher"
     WlrLayershell.keyboardFocus: open ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
-    // Caelestia's "expressive default spatial" (movement) and "default effects" (opacity) curves
     component SpatialAnim: NumberAnimation { duration: 500; easing.type: Easing.BezierSpline; easing.bezierCurve: [0.38, 1.21, 0.22, 1, 1, 1] }
     component EffectAnim: NumberAnimation { duration: 200; easing.type: Easing.BezierSpline; easing.bezierCurve: [0.34, 0.8, 0.34, 1, 1, 1] }
 
@@ -62,7 +57,6 @@ PanelWindow {
 
     MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons; onPressed: win.close() }
 
-    // everything above the edge the panel comes out of; clips the part that is still below it
     Item {
         id: stage
         width: parent.width
@@ -148,7 +142,7 @@ PanelWindow {
                     displaced: Transition { SpatialAnim { property: "y" } EffectAnim { property: "opacity"; to: 1 } }
                 }
 
-                Row {   // nothing found
+                Row {
                     readonly property bool shown: win.results.length === 0
                     anchors.centerIn: parent
                     spacing: 12
@@ -171,7 +165,7 @@ PanelWindow {
                 }
             }
 
-            Rectangle {   // scroll position, in the padding beside the list
+            Rectangle {
                 visible: list.visibleArea.heightRatio < 1
                 x: parent.width - 9
                 y: listBox.y + list.visibleArea.yPosition * listBox.height

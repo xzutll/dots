@@ -3,14 +3,12 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// Type-2 "custom/keyboard" (scripts/keyboard.sh): fcitx5 input method, polled every second.
 Singleton {
     id: root
-    property string alt: "en"          // "ko" when fcitx5 is in hangul
+    property string alt: "en"
     readonly property string tooltip: alt === "ko" ? "Input: Korean (Hangul) · click to switch"
                                                     : "Input: English (US) · click to switch"
 
-    // on-click: "fcitx5-remote -t; pkill -RTMIN+10 waybar"
     function toggle() {
         Quickshell.execDetached(["fcitx5-remote", "-t"])
         refresh.restart()

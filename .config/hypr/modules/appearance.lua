@@ -1,4 +1,3 @@
--- LOOK AND FEEL
 hl.config({
   general = {
     gaps_in = 3,

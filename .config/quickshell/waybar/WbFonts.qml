@@ -3,8 +3,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// The font Pango falls back to for CJK text, asked from fontconfig the same way Pango does
-// (first family in `fc-match -s <family>` order that has Hangul). Here: Noto Sans Mono CJK KR.
+// Korean fallback font, picked from fontconfig the same way Pango does
 Singleton {
     id: root
     property var cjkFor: ({})

@@ -3,7 +3,6 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// waybar "network": the interface of the default route.
 // state: "ethernet" | "wifi" | "linked" (no IPv4 address) | "disconnected"
 Singleton {
     id: root

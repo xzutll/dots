@@ -3,28 +3,24 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// Data behind the launcher (Launcher.qml): installed apps, search, launching and launch counts.
-// The counts are saved to ~/.local/state/quickshell/launcher.json.
 Singleton {
     id: root
 
     readonly property string home: Quickshell.env("HOME")
-    readonly property string terminal: "kitty"      // for apps with Terminal=true (btop, nvim...)
+    readonly property string terminal: "kitty"
 
     readonly property var apps: Array.from(DesktopEntries.applications.values)
         .filter(a => a.name && !a.noDisplay)
         .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()))
 
-    property var usage: ({})                        // { id: launch count }
+    property var usage: ({})
     property var launched: []                       // not counted yet: the list must not reorder while it closes
 
-    // "" when the app has no icon or the icon theme lacks it: its place stays empty
     function iconSource(icon) {
         if (!icon) return ""
         return icon.startsWith("/") ? "file://" + icon : Quickshell.iconPath(icon, true)
     }
 
-    // ───────── launching ─────────
     function launch(app) {
         launched = launched.concat([app.id])
         save.restart()
@@ -39,10 +35,9 @@ Singleton {
         })
     }
 
-    // ───────── search: every word has to match the name, description, keywords or command ─────────
     function search(query) {
         const q = query.trim().toLowerCase()
-        if (!q) return apps.slice().sort((a, b) => (usage[b.id] || 0) - (usage[a.id] || 0))   // most used first, then A-Z
+        if (!q) return apps.slice().sort((a, b) => (usage[b.id] || 0) - (usage[a.id] || 0))
         const found = match(q)
         if (found.length > 0 || !/[ㄱ-ㅣ가-힣]/.test(q)) return found
         // typed while the Korean layout was on: "략ㄷ랱" -> "firefox"
@@ -97,7 +92,6 @@ Singleton {
         return out
     }
 
-    // ───────── saving ─────────
     property bool loaded: false
 
     Timer {

@@ -3,7 +3,6 @@ import Quickshell
 import Quickshell.Wayland
 import Quickshell.Services.Notifications
 
-// 오른쪽 위에 슝 하고 들어오는 알림 토스트
 PanelWindow {
     id: win
     anchors { top: true; right: true }

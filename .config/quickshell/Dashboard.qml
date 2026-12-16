@@ -5,9 +5,6 @@ import Quickshell
 import Quickshell.Wayland
 import Quickshell.Widgets
 
-// Dashboard (controls + media + calendar + system + notifications). Styled like the bar: flat chips, one accent.
-// Opens at the bar's right end, where the dashboard button is: below the top bar (Type-2),
-// above the bottom bar (Type-1).
 PanelWindow {
     id: win
     property var targetScreen: Quickshell.screens[0]
@@ -67,7 +64,6 @@ PanelWindow {
         Keys.onEscapePressed: ShellState.dashboardOpen = false
     }
 
-    // dim the screen; clicking outside closes
     Rectangle {
         anchors.fill: parent
         color: "#000000"
@@ -79,7 +75,7 @@ PanelWindow {
         id: card
         width: Math.min(940, win.width - 40)
         height: main.implicitHeight
-        // bar geometry (see TypeN/Bar.qml):
+        // position next to the bar:
         //   Type-1  bottom, 40px high, full width          -> above it
         //   Type-2  top, 6px margins, 30px high            -> below it, lined up with its right edge
         //   hidden  -> top right corner
@@ -102,7 +98,6 @@ PanelWindow {
             color: "#66000000"
         }
 
-        // window#waybar colours: bar background with a chip-coloured edge
         Rectangle {
             id: panel
             anchors.fill: parent
@@ -124,7 +119,6 @@ PanelWindow {
                     Layout.margins: 14
                     spacing: 10
 
-                    // ════════════ left column ════════════
                     ColumnLayout {
                         Layout.preferredWidth: 430
                         Layout.minimumWidth: 430
@@ -133,7 +127,6 @@ PanelWindow {
                         Layout.fillHeight: true
                         spacing: 10
 
-                        // profile + power
                         Section {
                             Layout.fillWidth: true
                             order: 0
@@ -190,7 +183,6 @@ PanelWindow {
                             }
                         }
 
-                        // quick toggles
                         Section {
                             Layout.fillWidth: true
                             order: 1
@@ -252,7 +244,6 @@ PanelWindow {
                             }
                         }
 
-                        // volume / mic
                         Section {
                             Layout.fillWidth: true
                             order: 2
@@ -286,7 +277,6 @@ PanelWindow {
                             }
                         }
 
-                        // system meters (stretches so both columns end on the same line)
                         Section {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
@@ -344,13 +334,11 @@ PanelWindow {
                         }
                     }
 
-                    // ════════════ right column ════════════
                     ColumnLayout {
                         Layout.fillWidth: true
                         Layout.alignment: Qt.AlignTop
                         spacing: 10
 
-                        // clock + calendar
                         Section {
                             Layout.fillWidth: true
                             order: 1
@@ -395,7 +383,6 @@ PanelWindow {
                             }
                         }
 
-                        // media
                         MediaCard {
                             id: mediaCard
                             Layout.fillWidth: true
@@ -404,7 +391,6 @@ PanelWindow {
                             transform: Translate { y: (1 - mediaCard.t) * 16 }
                         }
 
-                        // notifications
                         Section {
                             Layout.fillWidth: true
                             order: 3
@@ -454,7 +440,7 @@ PanelWindow {
                                         height: Math.min(contentHeight, parent.height)
                                         clip: true
                                         spacing: 6
-                                        model: ScriptModel { values: Notifs.history }   // newest first
+                                        model: ScriptModel { values: Notifs.history }
                                         // new entries are inserted at the top: keep the view there
                                         Connections {
                                             target: Notifs

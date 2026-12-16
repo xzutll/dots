@@ -1,6 +1,4 @@
-// -*- mode: jsonc -*-
 {
-    // "layer": "top", // Waybar at top layer
     "position": "bottom",
     "height": 40, 
     "spacing": 6, 
@@ -30,15 +28,9 @@
     },
 
     "tray": {
-        // "icon-size": 21,
         "spacing": 10
-        // "icons": {
-        //   "blueman": "bluetooth",
-        //   "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
-        // }
     },
     "clock": {
-        // "timezone": "America/New_York",
         "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
         "format-alt": "{:%Y-%m-%d}"
     },
@@ -52,7 +44,6 @@
         "on-click": "kitty btop"
     },
     "network": {
-        // "interface": "wlp2*", // (Optional) To force the use of this interface
         "format-wifi": "{essid} ({signalStrength}%) ",
         "format-ethernet": " ",
         "tooltip-format": "{ifname} via {gwaddr} 󰊗",
@@ -61,7 +52,6 @@
         "format-alt": "{ifname}: {ipaddr}/{cidr}"
     },
     "pulseaudio": {
-        // "scroll-step": 1, // %, can be a float
         "format": "VOL {volume}%",
         "format-bluetooth": "{volume}% {icon} {format_source}",
         "format-bluetooth-muted": "󰅶 {icon} {format_source}",

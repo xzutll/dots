@@ -3,7 +3,6 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// waybar "memory": {percentage} = (MemTotal - MemAvailable) / MemTotal, {used} in GiB, every 30 s
 Singleton {
     id: root
     property int percentage: 0

@@ -2,14 +2,11 @@ pragma Singleton
 import QtQuick
 import Quickshell
 
-// waybar clock {calendar} (mode "month", en_US locale: weeks start on Sunday)
-// returned as tooltip lines for WbTooltip.
 Singleton {
     readonly property var en: Qt.locale("en_US")
 
     function format(date, pattern) { return en.toString(date, pattern) }
 
-    // size/family: the <tt><small> span. todayStyle: the "today" format (<b><u>{}</u></b>) or none
     function lines(date, size, family, todayStyle) {
         const y = date.getFullYear(), m = date.getMonth(), today = date.getDate()
         const first = new Date(y, m, 1).getDay()

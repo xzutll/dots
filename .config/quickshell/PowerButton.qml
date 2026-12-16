@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell
 
-// Safety: the first click arms the button (accent + check mark), a second click within 2.5 s runs it
+// The first click arms the button, a second click within 2.5 s runs it
 Rectangle {
     id: root
     property string icon

@@ -1,6 +1,5 @@
 import QtQuick
 
-// Dashboard section — fades/rises in one after another, in `order`
 Rectangle {
     id: root
     property int order: 0

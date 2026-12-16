@@ -10,7 +10,6 @@
 @define-color pink   #f5c2e7;
 
 * {
-    /* `otf-font-awesome` is required to be installed for icons */
     font-family: "JetBrainsMono Nerd Font";
     font-size: 12px;
 }

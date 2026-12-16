@@ -1,6 +1,5 @@
 import QtQuick
 
-// Material Symbols 아이콘 (text: "volume_up" 처럼 이름으로 씀)
 Text {
     id: root
     property real fill: 0

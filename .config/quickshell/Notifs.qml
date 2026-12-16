@@ -4,12 +4,9 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Notifications
 
-// 알림 데몬 (mako/dunst 대체). 실행 전에 mako/dunst는 꺼야 함.
-//
-// tracked = notifications that are still open (used by the popups).
-// history = what the dashboard lists, newest first. Like dunst's history, an entry stays
-//           after the app closes its notification, and it is saved to ~/.cache so it
-//           survives a Quickshell restart. Only the X button / "clear all" removes it.
+// Notification server; dunst or mako must not be running.
+// tracked = notifications that are still open (popups)
+// history = what the dashboard lists; entries stay after the app closes them and across restarts
 Singleton {
     id: root
     property bool dnd: false
@@ -24,7 +21,6 @@ Singleton {
 
     function isFresh(n) { return !!n && (Date.now() - (arrivals[n.id] || 0)) < 2000 }
 
-    // dunstctl history-pop 대신: 가장 최근 알림을 팝업으로 다시 보여줌 (Type-2 알림 버튼 우클릭)
     signal popRequested()
     function popLatest() { popRequested() }
 

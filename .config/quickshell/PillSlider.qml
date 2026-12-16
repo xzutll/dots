@@ -1,6 +1,5 @@
 import QtQuick
 
-// Flat slider (drag / click / wheel): chip-coloured track, accent fill
 Item {
     id: root
     property real value: 0

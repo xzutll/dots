@@ -1,6 +1,5 @@
 import QtQuick
 
-// Quick toggle: flat chip like the bar's modules; on = accent fill
 Rectangle {
     id: root
     property string icon

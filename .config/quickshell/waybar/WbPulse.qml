@@ -3,7 +3,6 @@ import QtQuick
 import Quickshell
 import Quickshell.Services.Pipewire
 
-// waybar "pulseaudio" values: default sink {volume} {desc}, default source for {format_source}
 Singleton {
     id: root
     readonly property var sink: Pipewire.defaultAudioSink
@@ -20,7 +19,6 @@ Singleton {
     readonly property bool headphone: props["device.form-factor"] === "headphone"
         || (sink ? (sink.name + " " + desc).toLowerCase().indexOf("headphone") !== -1 : false)
 
-    // waybar getIcon(): a port/form-factor key first, else "default" picked by volume
     function icon(icons) {
         if (!icons) return ""
         if (headphone && icons.headphone) return icons.headphone
@@ -30,7 +28,6 @@ Singleton {
         return d[Math.max(0, Math.min(d.length - 1, Math.floor(volume / step)))]
     }
 
-    // scroll: +/- step %, capped at "max-volume" (100)
     function change(step) {
         if (!ready) return
         const v = Math.max(0, Math.min(100, volume + step))

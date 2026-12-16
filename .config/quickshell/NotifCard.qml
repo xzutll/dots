@@ -13,7 +13,6 @@ Rectangle {
     property bool popup: false
     readonly property bool hovered: hov.hovered
 
-    // live values while the notification is open, else the saved copy
     readonly property var src: notif || entry
     readonly property string appName: src ? (src.appName || "Notification") : ""
     readonly property string summary: src ? (src.summary || "") : ""
@@ -25,7 +24,6 @@ Rectangle {
         return d.toDateString() === now.toDateString()
             ? Qt.locale("en_US").toString(d, "HH:mm") : Qt.locale("en_US").toString(d, "MMM d")
     }
-    // only actions with a label get a button
     readonly property var actions: notif ? Array.prototype.filter.call(notif.actions, a => a.text !== "") : []
 
     readonly property string iconSource: {
@@ -40,8 +38,6 @@ Rectangle {
 
     implicitHeight: layout.implicitHeight + 20
     radius: MenuTheme.radius
-    // popup: bar-coloured box with a chip-coloured edge; in the dashboard: a plain chip.
-    // critical notifications get the accent edge
     color: popup ? MenuTheme.bgAlpha : MenuTheme.surface
     border.width: 1
     border.color: critical ? MenuTheme.accent

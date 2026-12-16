@@ -3,7 +3,6 @@ import QtQuick
 import Quickshell
 import Quickshell.Services.Mpris
 
-// waybar의 mpris 모듈 대체
 Singleton {
     id: root
     readonly property var active: {
@@ -17,7 +16,7 @@ Singleton {
         return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0")
     }
 
-    // position은 자동 갱신이 안 돼서 1초마다 신호를 쏴줌
+    // position doesn't update by itself
     Timer {
         running: root.active !== null && root.active.isPlaying
         interval: 1000

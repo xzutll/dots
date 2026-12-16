@@ -1,6 +1,5 @@
 import QtQuick
 
-// One line gauge for the dashboard:  LABEL  [=====-----]  VALUE
 Item {
     id: root
     property real value: 0                         // 0..1

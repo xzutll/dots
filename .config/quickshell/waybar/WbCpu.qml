@@ -3,8 +3,6 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// waybar "cpu": {usage} = busy share of all CPUs since the previous poll, every 10 s
-// (the first value is the average since boot, like waybar's first read).
 Singleton {
     id: root
     property int usage: 0

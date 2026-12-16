@@ -3,7 +3,6 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// 대시보드 빠른 토글들 (Wi-Fi / 블루투스 / 야간 모드 / 스크린샷)
 Singleton {
     id: root
     property bool wifiOn: false
@@ -37,8 +36,8 @@ Singleton {
         onTriggered: poll.running = true
     }
 
-    // 켜져 있는 동안만 wlsunset 실행 → 끄면 프로세스 종료되면서 색온도 복구
-    // 낮/밤 온도가 사실상 같아 좌표는 의미 없지만, 없으면 일출 계산이 NaN 이 됨
+    // wlsunset runs only while this is on; stopping it restores the colours.
+    // The location doesn't matter, but without one the sunrise calculation gives NaN.
     Process {
         running: root.nightLight
         command: ["wlsunset", "-T", "4001", "-t", "4000", "-l", "0", "-L", "0"]

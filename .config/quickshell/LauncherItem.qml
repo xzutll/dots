@@ -1,7 +1,6 @@
 import QtQuick
 import Quickshell.Widgets
 
-// One app in the launcher: icon, name and description
 Rectangle {
     id: root
     required property var modelData

@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell.Widgets
 
-// Settings > Wallpaper: thumbnails of ~/.config/hypr/Wallpaper, a click sets one (Wallpapers.qml)
 ColumnLayout {
     spacing: 10
 
@@ -25,7 +24,7 @@ ColumnLayout {
         readonly property int columns: 3
         Layout.fillWidth: true
         Layout.fillHeight: true
-        Layout.rightMargin: -8          // the gap after the last column
+        Layout.rightMargin: -8
         clip: true
         boundsBehavior: Flickable.StopAtBounds
         cellWidth: Math.floor(width / columns)
@@ -67,7 +66,6 @@ ColumnLayout {
                     }
                 }
 
-                // selected: accent frame + check; hover: light frame
                 Rectangle {
                     anchors.fill: parent
                     radius: MenuTheme.radius

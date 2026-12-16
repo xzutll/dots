@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell.Widgets
 
-// Now playing: cover + title + progress + controls (flat, no blurred backdrop)
 Rectangle {
     id: root
     readonly property var player: Media.active

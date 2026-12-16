@@ -4,19 +4,11 @@ import Quickshell.Wayland
 import qs.waybar
 import qs as Shell
 
-// Based on ~/.config/hypr/waybar/Type-1 (config.jsonc + style.css).
-// hyprland/workspaces -> Compositor.qml.
-// Changed from the waybar original: no window title; the clock sits in the centre and shows
-// the time with the English date + weekday (the dashboard opens from the right-end button);
-// a notification module was added;
-// modules-right reordered to tray, keyboard (from Type-2), cpu, memory, network, pulseaudio, notification, dashboard
-// (the power button became a dashboard button; power actions are in the dashboard).
 PanelWindow {
     id: bar
     required property var modelData
     screen: modelData
 
-    // "position": "bottom", "height": 40, no "layer" (waybar default: bottom)
     anchors { bottom: true; left: true; right: true }
     implicitHeight: 40
     color: "transparent"
@@ -27,14 +19,12 @@ PanelWindow {
 
     SystemClock { id: clock; precision: SystemClock.Minutes }
 
-    // window#waybar { alpha(@bar-bg, 0.6) }  +  window#waybar > box { alpha(@bar-bg, 0.9) } gave 0.96;
-    // the box layer is 0.75 now so the two together are 0.9 = active_opacity in hypr/modules/appearance.lua
+    // two layers that add up to 0.9, same as active_opacity in hypr/modules/appearance.lua
     Rectangle { anchors.fill: parent; color: Qt.alpha(Style.barBg, 0.6) }
     Rectangle { anchors.fill: parent; color: Qt.alpha(Style.barBg, 0.75) }
 
     WbTooltip { id: tip; bar: bar; above: true; fontSize: Style.fontSize; fontFamily: Style.font }
 
-    // #clock, #cpu, #memory, #network, #pulseaudio, #tray, #custom-power
     component Mod: WbModule {
         fontFamily: Style.font
         fontSize: Style.fontSize
@@ -47,14 +37,13 @@ PanelWindow {
         paddingRight: 8
     }
 
-    // ───────── modules-left: custom/launcher, custom/separator, hyprland/workspaces ─────────
     Row {
         id: left
         height: parent.height
         spacing: 6
 
         Mod {
-            tip: tip   // "custom/launcher" -> launcher (Launcher.qml)
+            tip: tip
             text: "\u{F08C7}"
             fontSize: 14
             color: Style.blue
@@ -64,7 +53,7 @@ PanelWindow {
             onPressed: b => { if (b === Qt.LeftButton) Shell.ShellState.launcherOpen = !Shell.ShellState.launcherOpen }
         }
 
-        WbModule {   // "custom/separator"
+        WbModule {
             text: "|"
             fontFamily: Style.font
             fontSize: Style.fontSize
@@ -72,11 +61,9 @@ PanelWindow {
             marginTop: 2; marginBottom: 2
         }
 
-        Mod {   // "hyprland/workspaces": "{icon}", active/default "" — boxed like the other modules
+        Mod {
             tip: tip
             // the outer dots sit 8px from the box edges, like the text in the other modules
-            // (measured on screen: the 12px bold dot is drawn 11px wide, 6px into a 23px
-            // button); the buttons' own padding 0 5 0 2 / min-width 16 is unchanged
             paddingLeft: 2
             paddingRight: 2
             Repeater {
@@ -88,7 +75,6 @@ PanelWindow {
                     readonly property bool active: !!ws && ws.active
                     readonly property bool urgent: !!ws && ws.urgent
 
-                    // padding 0 5 0 2, margin 4 0, theme min-width 16
                     width: 2 + Math.max(glyph.implicitWidth, 16) + 5
                     height: bar.height - 8
 
@@ -100,8 +86,6 @@ PanelWindow {
                         family: Style.font
                         pixelSize: Style.fontSize
                         bold: true
-                        // urgent @alert, current workspace blue, hover dimmed grey (waybar's :hover dimmed
-                        // it to @mod-bg, invisible on the box now), others the theme's button colour
                         color: btn.urgent ? Style.alert : btn.active ? Style.blue
                             : area.containsMouse ? Qt.alpha(Style.text, 0.45) : Style.buttonFg
                         Behavior on color { ColorAnimation { duration: 200; easing.type: Easing.OutQuad } }
@@ -118,20 +102,17 @@ PanelWindow {
         }
     }
 
-    // ───────── modules-center: clock — time and English date side by side (hover: calendar) ─────────
     Mod {
         id: clockMod
-        tip: tip   // "clock"
+        tip: tip
         x: Math.max(left.width + 6, Math.min(Math.floor((bar.width - width) / 2), right.x - 6 - width))
         width: implicitWidth
         text: WbCalendar.format(clock.date, (Shell.Config.clock24 ? "HH:mm" : "h:mm AP") + "  ddd, MMM d")
         color: Style.lavender
-        // "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
         tooltip: [[{ text: WbCalendar.format(clock.date, "yyyy MMMM"), size: Style.fontSize * 1.2 }]]
             .concat(WbCalendar.lines(clock.date, Style.fontSize / 1.2, "monospace", false))
     }
 
-    // ───────── modules-right: tray, keyboard, cpu, memory, network, pulseaudio, notification, dashboard ─────────
     Row {
         id: right
         anchors.right: parent.right
@@ -139,17 +120,17 @@ PanelWindow {
         spacing: 6
 
         Mod {
-            tip: tip   // "tray": spacing 10
+            tip: tip
             visible: tray.count > 0 && Shell.Config.shows("tray")
             // the icons are drawn 1px inside their 16px square: 9px visual gaps like the text modules
             paddingLeft: 7
-            // fcitx is left out: the keyboard module below shows the input language (as in Type-2)
+            // fcitx is left out: the keyboard module shows the input language
             WbTray { id: tray; bar: bar; tip: tip; spacing: 10; iconSize: 16; menuAbove: true; symbolicColor: Style.text
                      ignoreList: ["fcitx", "Fcitx", "Input Method"] }
         }
 
         Mod {
-            tip: tip   // keyboard language: Type-2's "custom/keyboard" (WbKeyboard, fcitx5-remote)
+            tip: tip
             visible: Shell.Config.shows("keyboard")
             text: WbKeyboard.alt === "ko" ? "\u{F05CA}" : "\u{F030C}"
             color: Style.lavender
@@ -162,7 +143,7 @@ PanelWindow {
         }
 
         Mod {
-            tip: tip   // "cpu"
+            tip: tip
             visible: Shell.Config.shows("cpu")
             text: WbCpu.usage + "% CPU"
             color: Style.green
@@ -171,7 +152,7 @@ PanelWindow {
         }
 
         Mod {
-            tip: tip   // "memory"
+            tip: tip
             visible: Shell.Config.shows("memory")
             text: WbMemory.percentage + "% RAM"
             color: Style.blue
@@ -181,7 +162,7 @@ PanelWindow {
         }
 
         Mod {
-            tip: tip   // "network"
+            tip: tip
             visible: Shell.Config.shows("network")
             property bool alt: false
             text: alt ? WbNetwork.ifname + ": " + WbNetwork.ipaddr + "/" + WbNetwork.cidr
@@ -197,7 +178,7 @@ PanelWindow {
         }
 
         Mod {
-            tip: tip   // "pulseaudio"
+            tip: tip
             visible: Shell.Config.shows("volume")
             readonly property string src: WbPulse.sourceMuted ? "\u{F131}" : WbPulse.sourceVolume + "% \u{F130}"
             readonly property string icon: WbPulse.icon({ headphone: "\u{F025}", "default": ["\u{F026}", "\u{F027}", "\u{F028}"] })
@@ -208,11 +189,11 @@ PanelWindow {
             tooltip: WbPulse.desc
             pointer: true
             onPressed: b => { if (b === Qt.LeftButton) bar.run("pavucontrol") }
-            onScrolled: d => WbPulse.change(d)                 // scroll-step 1
+            onScrolled: d => WbPulse.change(d)
         }
 
         Mod {
-            tip: tip   // notifications (Quickshell's server): left click dashboard, right click do-not-disturb
+            tip: tip
             visible: Shell.Config.shows("notifications")
             text: Shell.Notifs.dnd ? "\u{F009B}"
                 : Shell.Notifs.count > 0 ? "\u{F009A} " + Shell.Notifs.count : "\u{F009A}"
@@ -226,7 +207,7 @@ PanelWindow {
         }
 
         Mod {
-            tip: tip   // dashboard (was "custom/power"; same slot and style)
+            tip: tip
             text: "\u{F056E}"
             color: Style.red
             paddingLeft: 8; paddingRight: 11

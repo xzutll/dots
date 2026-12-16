@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Emits waybar JSON for dunst's paused state.
 if [ "$(dunstctl is-paused 2>/dev/null)" = "true" ]; then
     printf '{"alt":"paused","class":"paused","tooltip":"Notifications paused"}\n'
 else

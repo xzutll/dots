@@ -2,10 +2,9 @@ pragma Singleton
 import QtQuick
 import Quickshell
 
-// ~/.config/hypr/waybar/Type-1/style.css
 Singleton {
-    readonly property color barBg: "#1e1e2e"       // @bar-bg
-    readonly property color modBg: "#313244"       // @mod-bg
+    readonly property color barBg: "#1e1e2e"
+    readonly property color modBg: "#313244"
     readonly property color alert: "#f38ba8"
     readonly property color text: "#cdd6f4"
     readonly property color red: "#f38ba8"
@@ -16,7 +15,7 @@ Singleton {
     readonly property color pink: "#f5c2e7"
     readonly property color peach: "#fab387"
 
-    readonly property color buttonFg: "white"      // adw-gtk3-dark button color (workspaces)
+    readonly property color buttonFg: "white"
 
     readonly property string font: "JetBrainsMono Nerd Font"
     readonly property int fontSize: 12

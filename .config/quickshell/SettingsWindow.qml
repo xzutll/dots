@@ -3,10 +3,7 @@ import QtQuick.Effects
 import Quickshell
 import Quickshell.Wayland
 
-// Settings window in the middle of the screen: menu on the left, the chosen page on the right
-// (layout after github.com/bgibson72/yahr-quickshell). Opened by the gear on the dashboard.
-//   qs ipc call settings toggle
-// Only exists while it is open (shell.qml's LazyLoader), so the thumbnails don't stay in memory.
+// Layout after github.com/bgibson72/yahr-quickshell
 // A new page: add it to `pages` and to the Loader at the bottom.
 PanelWindow {
     id: win
@@ -52,7 +49,6 @@ PanelWindow {
         Keys.onEscapePressed: ShellState.settingsOpen = false
     }
 
-    // dim the screen; clicking outside closes
     Rectangle {
         anchors.fill: parent
         color: "#000000"
@@ -86,7 +82,6 @@ PanelWindow {
 
             MouseArea { anchors.fill: parent }   // clicks inside the card don't close it
 
-            // ── header ──
             Item {
                 id: header
                 anchors { left: parent.left; right: parent.right; top: parent.top }
@@ -106,7 +101,6 @@ PanelWindow {
             }
             Rectangle { id: line; anchors { left: parent.left; right: parent.right; top: header.bottom } height: 1; color: MenuTheme.surface }
 
-            // ── menu ──
             Column {
                 id: menu
                 anchors { left: parent.left; top: line.bottom; margins: 14 }
@@ -160,7 +154,6 @@ PanelWindow {
                 color: MenuTheme.surface
             }
 
-            // ── page ──
             Loader {
                 anchors { left: divider.right; right: parent.right; top: line.bottom; bottom: parent.bottom; margins: 14 }
                 sourceComponent: ShellState.settingsPage === "bar" ? barPage : wallpaperPage

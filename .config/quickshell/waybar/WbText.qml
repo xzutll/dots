@@ -10,7 +10,7 @@ Item {
     id: root
     property string text: ""
     property string family: "JetBrainsMono Nerd Font"
-    property real pixelSize: 12          // may be fractional (<big>/<small> scale by 1.2)
+    property real pixelSize: 12
     property bool bold: false
     property bool italic: false
     property bool underline: false

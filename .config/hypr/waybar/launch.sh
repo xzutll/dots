@@ -1,15 +1,5 @@
 #!/usr/bin/env bash
-# ~/.config/waybar/launch.sh
-# Waybar 실행 / 재시작 / 토글 / 스타일 리로드 스크립트
-#
-# 사용법:
-#   launch.sh            Waybar 재시작 (기본)
-#   launch.sh start      이미 떠 있으면 아무것도 안 함, 없으면 실행
-#   launch.sh restart    종료 후 다시 실행
-#   launch.sh stop       종료
-#   launch.sh toggle     바 숨기기/보이기 (SIGUSR1)
-#   launch.sh reload     설정·스타일 다시 읽기 (SIGUSR2)
-#   launch.sh status     실행 여부 확인
+# Usage: launch.sh [start|restart|stop|toggle|reload|status]
 
 set -uo pipefail
 
@@ -43,7 +33,6 @@ check_env() {
 stop_waybar() {
   is_running || return 0
   pkill -x waybar
-  # 최대 2초 동안 정상 종료를 기다림
   for _ in $(seq 1 20); do
     is_running || return 0
     sleep 0.1
@@ -56,7 +45,6 @@ stop_waybar() {
 start_waybar() {
   check_env
   mkdir -p "$LOG_DIR"
-  # 이전 로그는 한 단계만 보관
   [[ -f "$LOG_FILE" ]] && mv -f "$LOG_FILE" "$LOG_FILE.old"
   setsid -f waybar -c "$CONFIG" -s "$STYLE" >"$LOG_FILE" 2>&1 </dev/null
   sleep 0.5

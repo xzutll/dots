@@ -3,9 +3,6 @@ import QtQuick
 import Quickshell
 import qs as Shell
 
-// "hyprland/workspaces": the workspaces of a screen, sorted by number, plus the
-// persistent ones ("persistent-workspaces": { "*": N } => 1..N).
-// The part that talks to Hyprland is ../Compositor.qml.
 Singleton {
     id: root
 

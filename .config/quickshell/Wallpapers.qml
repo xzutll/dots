@@ -3,8 +3,6 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// The wallpapers in ~/.config/hypr/Wallpaper and the one in use (Settings window, "Wallpaper" page).
-// The choice is saved to ~/.local/state/quickshell/wallpaper, which the startup line of Hyprland reads.
 Singleton {
     id: root
     property var list: []
@@ -16,17 +14,14 @@ Singleton {
 
     function rescan() { scan.running = true }
 
-    // also: qs ipc call settings wallpaper /path/to/image
     function set(path) {
         current = path
-        // same transition as the login line in ~/.config/hypr/modules/autostart.lua
         Quickshell.execDetached(["awww", "img", path, "--transition-type", "grow", "--transition-pos", "center",
                                  "--transition-duration", "2", "--transition-fps", "165"])
-        // $1-current: link that Hyprland's lock screen uses as its background (hyprlock.conf)
+        // $1-current: link that hyprlock uses as its background
         Quickshell.execDetached(["sh", "-c", 'mkdir -p "$(dirname "$1")" && printf %s "$2" > "$1" && ln -sfn "$2" "$1-current"', "sh", stateFile, path])
     }
 
-    // image files (natural sort) + the wallpaper awww is showing now
     Process {
         id: scan
         command: ["sh", "-c",
