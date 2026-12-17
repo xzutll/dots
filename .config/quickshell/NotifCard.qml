@@ -67,6 +67,8 @@ Rectangle {
                 source: root.iconSource
                 fillMode: Image.PreserveAspectCrop
                 asynchronous: true
+                sourceSize.width: 108           // a full-size screenshot would take tens of MB
+                sourceSize.height: 108
             }
         }
 

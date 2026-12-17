@@ -110,11 +110,17 @@ Singleton {
         actionsSupported: true
         persistenceSupported: true
         onNotification: n => {
-            root.arrivals[n.id] = Date.now()
+            // "don't keep me in history" and no popup either: nothing would ever close it
+            if (n.transient && root.dnd) return
+            const id = n.id
+            root.arrivals[id] = Date.now()
             n.tracked = true
-            if (n.transient) return                      // "don't keep me in history"
-            root.history = [root.snapshot(n, null)].concat(root.history).slice(0, root.maxHistory)
-            n.closed.connect(() => root.markClosed(n))
+            n.closed.connect(() => { delete root.arrivals[id]; root.markClosed(n) })
+            if (n.transient) return                      // NotifPopups.qml expires it after the popup
+            const all = [root.snapshot(n, null)].concat(root.history)
+            root.history = all.slice(0, root.maxHistory)
+            // a tracked notification stays in memory until it is closed: close those that left the history
+            all.slice(root.maxHistory).forEach(e => { if (e.live) e.live.expire() })
             root.save()
         }
     }
