@@ -51,10 +51,15 @@ PanelWindow {
                     interval: {
                         const n = wrap.modelData
                         if (n.urgency === NotificationUrgency.Critical) return 0
-                        return n.expireTimeout > 0 ? n.expireTimeout * 1000 : 6000
+                        return n.expireTimeout > 0 ? n.expireTimeout : 6000     // already in ms
                     }
-                    onTriggered: wrap.shown = false
+                    onTriggered: {
+                        wrap.shown = false
+                        if (wrap.modelData.transient) gone.start()
+                    }
                 }
+                // transient: not in the history, so close it once it has slid out
+                Timer { id: gone; interval: 450; onTriggered: wrap.modelData.expire() }
 
                 Connections {
                     target: Notifs
