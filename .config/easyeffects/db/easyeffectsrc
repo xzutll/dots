@@ -1,0 +1,12 @@
+[StreamInputs]
+inputDevice=alsa_input.usb-ShenZhen_Meisheng_Electronic_Technology_Co.__Ltd._UFO_On_UFO_On0123456789-00.iec958-stereo
+
+[StreamOutputs]
+outputDevice=alsa_output.pci-0000_0d_00.4.analog-stereo
+plugins=equalizer#0
+visiblePage=pluginsPage
+visiblePlugin=equalizer#0
+
+[Window]
+height=1030
+width=952

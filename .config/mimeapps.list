@@ -1,0 +1,10 @@
+[Default Applications]
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+application/x-zerosize=org.neovim.nvim.desktop
+image/jpeg=gimp.desktop
+
+[Added Associations]
+application/x-zerosize=org.neovim.nvim.desktop;
+text/plain=org.neovim.nvim.desktop;
+image/png=gimp.desktop;
+image/jpeg=swappy.desktop;gimp.desktop;
