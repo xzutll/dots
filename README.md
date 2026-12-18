@@ -31,7 +31,6 @@ A Catppuccin Mocha desktop for Arch Linux, built on Hyprland and Quickshell
 ## Overview
 
 | | |
-|---|---|
 | **OS** | Arch Linux |
 | **Compositor** | Hyprland (Lua config) |
 | **Shell UI** | Quickshell |
